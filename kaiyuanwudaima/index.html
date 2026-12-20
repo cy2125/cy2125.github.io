@@ -1,0 +1,919 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>开源无代码开发平台永久免费_企业级应用搭建与私有化部署_零代码可视化开发</title>
+<meta name="description" content="开源无代码开发平台永久免费，提供企业级应用搭建、表单流程、数据可视化与私有化部署能力，零代码可视化开发，源码开放可自主维护。">
+<meta name="keywords" content="开源无代码开发平台,永久免费,零代码开发,私有化部署,企业级应用搭建">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.openfreeflow.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="开源无代码开发平台永久免费_企业级应用搭建与私有化部署_零代码可视化开发">
+<meta property="og:description" content="开源无代码开发平台永久免费，表单流程、数据看板、权限体系与私有化部署一站式完成。">
+<meta property="og:locale" content="zh_CN">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "开源无代码开发平台永久免费",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Linux / Windows / Docker",
+  "description": "开源无代码开发平台永久免费，支持可视化表单、流程编排、数据看板、细粒度权限与私有化部署。",
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CNY"},
+  "url": "https://www.openfreeflow.com/",
+  "publisher": {"@type": "Organization", "name": "开源无代码社区"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question","name":"开源无代码开发平台永久免费是否包含全部功能？","acceptedAnswer":{"@type":"Answer","text":"开源无代码开发平台永久免费提供表单引擎、流程引擎、数据看板、角色权限与开放接口等核心模块，社区版无功能阉割，也无调用次数限制。"}},
+    {"@type": "Question","name":"零代码可视化开发适合哪些团队？","acceptedAnswer":{"@type":"Answer","text":"适合 IT 资源紧张的中小企业、需要快速验证业务的信息化部门，以及希望把重复搭建工作下放给业务人员的集团团队。"}},
+    {"@type": "Question","name":"私有化部署对服务器配置要求高吗？","acceptedAnswer":{"@type":"Answer","text":"标准部署为 4 核 8G 起步，Docker 一键拉起，数据库可复用企业已有实例，支持离线内网安装。"}}
+  ]
+}
+</script>
+<style>
+:root{
+  --brand:#2f6fed;
+  --brand-dark:#1b45a8;
+  --brand-soft:#e8f0ff;
+  --accent:#12b886;
+  --ink:#101828;
+  --ink-2:#3d4a5c;
+  --muted:#7b879a;
+  --line:#e3e8f0;
+  --bg:#f6f8fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(24,53,117,.08);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand);text-decoration:none}
+a:hover,a:focus-visible{text-decoration:underline}
+:focus-visible{outline:3px solid rgba(47,111,237,.45);outline-offset:2px;border-radius:6px}
+.container{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 1.25rem}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;letter-spacing:.02em}
+h2{font-size:clamp(1.5rem,1.1rem + 1.6vw,2.15rem)}
+h3{font-size:clamp(1.1rem,.98rem + .5vw,1.3rem)}
+p{margin:0 0 1em;color:var(--ink-2)}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:68px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.12rem;color:var(--brand-dark)}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),#5aa9ff);
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;
+  box-shadow:0 6px 14px rgba(47,111,237,.35);
+}
+.nav-toggle{
+  display:none;background:#fff;border:1px solid var(--line);color:var(--ink);
+  font-size:1.1rem;padding:.4rem .7rem;border-radius:10px;cursor:pointer;
+}
+.nav{display:flex;align-items:center;gap:.35rem;flex-wrap:wrap}
+.nav a{
+  color:var(--ink-2);font-size:.94rem;padding:.45rem .75rem;border-radius:9px;
+  transition:background .2s,color .2s;
+}
+.nav a:hover{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none}
+.nav a.active{background:var(--brand);color:#fff}
+.header-cta{
+  background:var(--brand);color:#fff;padding:.55rem 1.05rem;border-radius:10px;
+  font-size:.92rem;font-weight:600;border:none;cursor:pointer;
+  transition:transform .18s,box-shadow .18s,background .18s;
+}
+.header-cta:hover{background:var(--brand-dark);transform:translateY(-1px);box-shadow:0 8px 18px rgba(47,111,237,.35)}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 12% -10%,rgba(47,111,237,.16),transparent 60%),
+    radial-gradient(760px 420px at 95% 0%,rgba(18,184,134,.16),transparent 62%),
+    linear-gradient(180deg,#ffffff, #f2f6ff 70%, var(--bg));
+  padding:clamp(2.2rem,1.2rem + 4vw,4.6rem) 0 3rem;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.5rem,1rem + 3vw,3rem);align-items:center}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid var(--brand-soft);
+  color:var(--brand-dark);font-size:.82rem;font-weight:600;padding:.35rem .8rem;border-radius:999px;
+  box-shadow:0 4px 14px rgba(47,111,237,.10);margin-bottom:1rem;
+}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--accent);display:inline-block}
+.hero h1{font-size:clamp(1.75rem,1.15rem + 2.6vw,2.85rem);font-weight:800;letter-spacing:.01em}
+.hero h1 span{color:var(--brand)}
+.hero-lead{font-size:clamp(1rem,.96rem + .3vw,1.1rem);max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.4rem 0 1.2rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  padding:.72rem 1.4rem;border-radius:12px;font-weight:700;font-size:.96rem;
+  border:1px solid transparent;cursor:pointer;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 10px 24px rgba(47,111,237,.28)}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:#cfdcf7}
+.btn-ghost:hover{background:var(--brand-soft);transform:translateY(-2px);text-decoration:none}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:1.6rem}
+.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.85rem 1rem;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:1.35rem;color:var(--brand-dark)}
+.stat span{font-size:.82rem;color:var(--muted)}
+.hero-visual{position:relative}
+.hero-visual img{border-radius:20px;box-shadow:0 24px 60px rgba(23,53,120,.18);border:1px solid #fff}
+.float-card{
+  position:absolute;background:#fff;border-radius:14px;padding:.7rem .9rem;box-shadow:0 14px 34px rgba(24,53,117,.18);
+  font-size:.82rem;color:var(--ink-2);border:1px solid var(--line);
+}
+.float-card b{color:var(--brand-dark);display:block;font-size:.95rem}
+.fc-1{left:-12px;bottom:14%}
+.fc-2{right:-6px;top:8%}
+
+/* sections */
+section{padding:clamp(2.4rem,1.4rem + 3.4vw,4rem) 0}
+.section-head{max-width:52em;margin-bottom:1.8rem}
+.eyebrow{color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;margin-bottom:.4rem;display:block}
+.grid{display:grid;gap:1.15rem}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.4rem;
+  box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(24,53,117,.14);border-color:#cfdcf7}
+.card h3{color:var(--brand-dark)}
+.card p:last-child{margin-bottom:0}
+.icon-box{
+  width:46px;height:46px;border-radius:13px;display:grid;place-items:center;font-size:1.25rem;
+  background:var(--brand-soft);color:var(--brand-dark);margin-bottom:.85rem;
+}
+.icon-box.green{background:#e3f8f1;color:#0b8a66}
+.icon-box.amber{background:#fff2e0;color:#b26a04}
+
+/* tabs / filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.chip{
+  border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:.42rem 1rem;border-radius:999px;
+  font-size:.88rem;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 6px 16px rgba(47,111,237,.28)}
+.scene-card{position:relative}
+.scene-card .tag{font-size:.76rem;color:var(--brand-dark);background:var(--brand-soft);padding:.18rem .6rem;border-radius:999px;display:inline-block;margin-bottom:.5rem}
+.hidden{display:none}
+.empty-tip{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:1.2rem;text-align:center;color:var(--muted)}
+
+/* feature list */
+.feature-split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,1rem + 2.4vw,3rem);align-items:center}
+.check-list{list-style:none;padding:0;margin:1rem 0 0}
+.check-list li{position:relative;padding-left:1.9rem;margin-bottom:.7rem;color:var(--ink-2)}
+.check-list li::before{
+  content:"✓";position:absolute;left:0;top:0;width:1.35rem;height:1.35rem;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:.78rem;display:grid;place-items:center;font-weight:800;
+}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 44px rgba(24,53,117,.14);background:#fff}
+.shot img{display:block}
+
+/* metrics strip */
+.strip{
+  background:linear-gradient(120deg,#1b45a8,#2f6fed 55%,#2aa8ff);
+  color:#fff;border-radius:22px;padding:clamp(1.6rem,1rem + 2.4vw,2.6rem);
+  box-shadow:0 22px 50px rgba(27,69,168,.28);
+}
+.strip h2{color:#fff}
+.strip p{color:rgba(255,255,255,.86)}
+.strip .grid-3{margin-top:1.2rem}
+.strip .metric{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);border-radius:14px;padding:1rem 1.1rem}
+.strip .metric b{display:block;font-size:clamp(1.4rem,1.1rem + 1.2vw,2rem)}
+.strip .metric span{font-size:.85rem;color:rgba(255,255,255,.85)}
+
+/* steps */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;box-shadow:var(--shadow);position:relative}
+.step::before{
+  counter-increment:s;content:counter(s,decimal-leading-zero);
+  font-size:1.6rem;font-weight:800;color:var(--brand-soft);
+  display:block;line-height:1;margin-bottom:.4rem;
+}
+
+/* pricing / free plan */
+.free-banner{
+  display:grid;grid-template-columns:1.2fr .8fr;gap:1.4rem;align-items:center;
+  background:#fff;border:1px solid #d6e4ff;border-radius:20px;padding:clamp(1.4rem,1rem + 2vw,2.2rem);
+  box-shadow:var(--shadow);
+}
+.price-tag{font-size:clamp(2rem,1.4rem + 2.4vw,3rem);font-weight:800;color:var(--brand);line-height:1}
+.price-tag small{font-size:.9rem;color:var(--muted);font-weight:600}
+.plan-list{list-style:none;padding:0;margin:.8rem 0 0;display:grid;gap:.4rem}
+.plan-list li{font-size:.92rem;color:var(--ink-2);padding-left:1.4rem;position:relative}
+.plan-list li::before{content:"●";position:absolute;left:0;color:var(--accent);font-size:.7rem;top:.28rem}
+
+/* news list */
+.news-item{
+  display:grid;grid-template-columns:auto 1fr;gap:1rem;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:1.1rem 1.2rem;box-shadow:var(--shadow);transition:transform .2s,border-color .2s;
+}
+.news-item:hover{transform:translateY(-3px);border-color:#cfdcf7}
+.news-date{
+  background:var(--brand-soft);color:var(--brand-dark);border-radius:10px;padding:.4rem .6rem;text-align:center;
+  font-size:.75rem;font-weight:700;min-width:64px;
+}
+.news-date b{display:block;font-size:1.1rem}
+.news-item h3{font-size:1.02rem;margin-bottom:.25rem}
+.news-item p{font-size:.9rem;margin:0;color:var(--muted)}
+.news-actions{display:flex;gap:.6rem;margin-top:.6rem;flex-wrap:wrap}
+.mini-btn{
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:.3rem .8rem;font-size:.8rem;
+  color:var(--ink-2);cursor:pointer;transition:all .18s;
+}
+.mini-btn:hover{border-color:var(--brand);color:var(--brand-dark)}
+.mini-btn.liked{background:#ffe9ec;border-color:#ffb3bd;color:#d6336c}
+.mini-btn.saved{background:#e8f0ff;border-color:#a9c6ff;color:var(--brand-dark)}
+.mini-btn.copied{background:#e3f8f1;border-color:#9ce3cc;color:#0b8a66}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;padding:1.05rem 1.2rem;font-size:1rem;font-weight:700;
+  color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:#f8fbff}
+.faq-q .arrow{transition:transform .22s;color:var(--brand);font-size:1rem}
+.faq-item.open .faq-q .arrow{transform:rotate(45deg)}
+.faq-a{padding:0 1.2rem;max-height:0;overflow:hidden;transition:max-height .28s ease,padding .28s ease}
+.faq-item.open .faq-a{max-height:340px;padding:0 1.2rem 1.15rem}
+
+/* footer */
+footer{background:#0f1c33;color:#c3cee0;padding:clamp(2rem,1.4rem + 2.4vw,3rem) 0 1.4rem;margin-top:1rem}
+footer h4{color:#fff;font-size:1rem;margin-bottom:.8rem}
+footer a{color:#c3cee0}
+footer a:hover{color:#fff}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:1.6rem}
+.footer-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.9rem}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.84rem;color:#8a9ab5;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.footer-note{font-size:.88rem;color:#9db0cd}
+
+/* toast & modal & backtotop */
+.toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:#101828;color:#fff;
+  padding:.7rem 1.2rem;border-radius:10px;font-size:.9rem;opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.28);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(16,24,40,.55);display:none;align-items:center;justify-content:center;
+  padding:1.2rem;z-index:150;
+}
+.modal-mask.show{display:flex}
+.modal{
+  background:#fff;border-radius:16px;max-width:440px;width:100%;padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.3);
+}
+.modal h3{margin-bottom:.4rem}
+.modal .close-row{display:flex;justify-content:flex-end;margin-top:1rem;gap:.6rem}
+.back-top{
+  position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;
+  background:var(--brand);color:#fff;font-size:1.1rem;box-shadow:0 10px 24px rgba(47,111,237,.4);
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:120;
+}
+.back-top.show{opacity:1;pointer-events:auto}
+.back-top:hover{transform:translateY(-3px);background:var(--brand-dark)}
+
+/* responsive */
+@media (max-width:1024px){
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero-visual img{max-width:100%}
+  .free-banner{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .header-inner{height:60px}
+  .nav-toggle{display:block}
+  .nav{
+    position:absolute;top:60px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;gap:.2rem;
+    max-height:0;overflow:hidden;transition:max-height .28s ease;box-shadow:0 14px 30px rgba(24,53,117,.10);
+  }
+  .nav.open{max-height:420px}
+  .nav a{padding:.7rem .8rem;border-radius:8px}
+  .header-cta{display:none}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .feature-split{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr;gap:.6rem}
+  .footer-grid{grid-template-columns:1fr}
+  .float-card{display:none}
+  .news-item{grid-template-columns:1fr}
+  .news-date{display:inline-flex;gap:.4rem;align-items:baseline;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top" aria-label="开源无代码开发平台永久免费 首页">
+      <span class="logo-mark" aria-hidden="true">开</span>
+      <span>开源无代码开发平台永久免费</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开或收起导航菜单">☰</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#capability" class="active">核心能力</a>
+      <a href="#scenes">场景方案</a>
+      <a href="#deploy">部署与架构</a>
+      <a href="#free">永久免费</a>
+      <a href="#news">社区动态</a>
+      <a href="#faq">常见问题</a>
+      <button class="header-cta" data-modal="contact">预约演示</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="badge"><i aria-hidden="true"></i>源码开放 · 社区版永久免费 · 无调用次数限制</span>
+      <h1>开源<span>无代码开发平台永久免费</span>，让业务自己把系统搭起来</h1>
+      <p class="hero-lead">从表单收集、审批流转到数据看板与细粒度权限，全部通过拖拽与可视化配置完成。平台核心源码完整开放，企业可自行审计、二次开发与私有化部署，真正把“零代码可视化开发”落到日常业务里。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#free">查看永久免费方案</a>
+        <a class="btn btn-ghost" href="#deploy">了解私有化部署</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>0 元</b><span>社区版永久免费</span></div>
+        <div class="stat"><b>12+</b><span>内置业务模块</span></div>
+        <div class="stat"><b>15 分钟</b><span>完成内网安装</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=70" alt="开源无代码开发平台中的数据看板与表单设计器界面" loading="lazy" width="1200" height="800">
+      <div class="float-card fc-1"><b>拖拽即生成</b>表单、列表、看板</div>
+      <div class="float-card fc-2"><b>流程可视化</b>条件分支自动流转</div>
+    </div>
+  </div>
+</section>
+
+<section id="capability">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Core Capability</span>
+      <h2>一套平台覆盖企业级应用搭建的主要环节</h2>
+      <p>很多团队最初只需要一个简单的信息登记表，半年之后就演变成跨部门协作系统。开源无代码开发平台永久免费之所以被持续采用，关键在于它把数据建模、界面搭建、流程控制与权限管理做成了同一套可组合的积木，而不是零散的工具栏。</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card">
+        <div class="icon-box" aria-hidden="true">▤</div>
+        <h3>可视化表单与数据建模</h3>
+        <p>40 余种字段组件覆盖文本、日期、成员选择、附件、关联子表与公式计算，拖拽完成布局，字段变更自动同步到列表与统计，无需手工维护数据库结构。</p>
+      </article>
+      <article class="card">
+        <div class="icon-box green" aria-hidden="true">⇄</div>
+        <h3>流程引擎与条件分支</h3>
+        <p>串行、并行、会签与条件分支均可视化编排，支持超时提醒、加签与回退。流程改动即时生效，历史实例保留完整轨迹，便于复盘与审计。</p>
+      </article>
+      <article class="card">
+        <div class="icon-box amber" aria-hidden="true">◫</div>
+        <h3>数据看板与实时统计</h3>
+        <p>把业务表直接变成仪表盘，柱状、折线、漏斗与分组汇总自由组合，权限自动继承数据源规则，避免“看板看到的”和“系统里记的”不一致。</p>
+      </article>
+      <article class="card">
+        <div class="icon-box" aria-hidden="true">⛨</div>
+        <h3>细粒度权限体系</h3>
+        <p>基于角色、部门、字段与行级条件的多层权限模型，可控制到“谁在哪条数据上能看哪个字段”，满足集团型企业对外包与临时人员的管理要求。</p>
+      </article>
+      <article class="card">
+        <div class="icon-box green" aria-hidden="true">⇄</div>
+        <h3>开放接口与生态集成</h3>
+        <p>内置 REST 接口、Webhook 与定时任务，可与财务、ERP、IM 工具互通。零代码可视化开发并非封闭孤岛，而是在既有系统之间搭建一层轻量协作层。</p>
+      </article>
+      <article class="card">
+        <div class="icon-box amber" aria-hidden="true">◈</div>
+        <h3>版本管理与发布</h3>
+        <p>应用支持草稿与发布双版本，变更可对比、可回滚。大型团队可拆分为多个协作空间，避免多人同时修改同一结构带来的冲突。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="scenes">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Business Scenarios</span>
+      <h2>按业务条线筛选，看看免费版可以承接什么</h2>
+      <p>选择你关心的方向，页面会即时过滤出匹配的场景说明。以下场景均由社区版能力覆盖，可作为企业级应用搭建的起点。</p>
+    </div>
+    <div class="filter-bar" role="tablist" aria-label="场景筛选">
+      <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部场景</button>
+      <button class="chip" data-filter="ops" role="tab" aria-selected="false">运营管理</button>
+      <button class="chip" data-filter="hr" role="tab" aria-selected="false">人力行政</button>
+      <button class="chip" data-filter="sales" role="tab" aria-selected="false">销售客户</button>
+      <button class="chip" data-filter="project" role="tab" aria-selected="false">项目协作</button>
+      <button class="chip" data-filter="it" role="tab" aria-selected="false">IT 服务</button>
+    </div>
+    <div class="grid grid-3" id="sceneGrid">
+      <article class="card scene-card" data-cat="ops">
+        <span class="tag">运营管理</span>
+        <h3>门店巡检与问题整改</h3>
+        <p>巡检员用手机填写检查项，照片自动归档；发现问题自动生成整改单并指派责任人，逾期未处理会在看板上标红，管理者按区域查看整改闭环率。</p>
+      </article>
+      <article class="card scene-card" data-cat="hr">
+        <span class="tag">人力行政</span>
+        <h3>入离职与资产领用</h3>
+        <p>从入职资料收集、工位与设备申请，到试用期评估提醒，全程一张表单驱动多条流程。资产归还记录与人员状态联动，减少离职遗漏。</p>
+      </article>
+      <article class="card scene-card" data-cat="sales">
+        <span class="tag">销售客户</span>
+        <h3>商机跟进与报价审批</h3>
+        <p>客户拜访记录、折扣申请与合同用印串联为一条链路，报价超阈值自动升级审批。销售漏斗按阶段自动统计，周会不再依赖手工汇总。</p>
+      </article>
+      <article class="card scene-card" data-cat="project">
+        <span class="tag">项目协作</span>
+        <h3>工单排期与进度跟踪</h3>
+        <p>需求单进入后自动拆解任务、分配负责人与截止日期，甘特视图掌握整体节奏。关键节点变更留有记录，跨部门协作的争议点更容易追溯。</p>
+      </article>
+      <article class="card scene-card" data-cat="it">
+        <span class="tag">IT 服务</span>
+        <h3>内部报障与知识库</h3>
+        <p>员工提交报障单，系统按类型自动分派，常见问题沉淀到知识库并支持关键词检索。工单处理时长与重复问题比例形成月度报表。</p>
+      </article>
+      <article class="card scene-card" data-cat="ops">
+        <span class="tag">运营管理</span>
+        <h3>供应商准入与考核</h3>
+        <p>资质材料在线提交与到期提醒，季度考核由多部门打分汇总。合格供应商名录自动生成，采购申请时可直接引用，减少重复审核成本。</p>
+      </article>
+      <article class="card scene-card" data-cat="sales">
+        <span class="tag">销售客户</span>
+        <h3>市场活动线索登记</h3>
+        <p>活动结束后统一录入线索，按来源与行业自动分类，分配销售跟进并设定联系时限。线索转化情况在看板中与活动成本对比呈现。</p>
+      </article>
+      <article class="card scene-card" data-cat="hr">
+        <span class="tag">人力行政</span>
+        <h3>培训报名与考核记录</h3>
+        <p>课程发布、名额控制、报名审批与签到统计一体化，结业考核结果回写员工档案，年度培训课时自动汇总，避免重复索要材料。</p>
+      </article>
+      <article class="card scene-card" data-cat="project">
+        <span class="tag">项目协作</span>
+        <h3>研发需求变更管理</h3>
+        <p>变更申请强制附带影响评估，评审通过后版本号自动递增并通知相关方。变更历史与上线记录关联，方便事后回溯决策依据。</p>
+      </article>
+    </div>
+    <div class="empty-tip hidden" id="emptyTip">当前分类下暂无场景，切换其他分类查看。</div>
+  </div>
+</section>
+
+<section id="deploy">
+  <div class="container">
+    <div class="feature-split">
+      <div>
+        <span class="eyebrow">Deployment</span>
+        <h2>私有化部署，让数据留在自己机房</h2>
+        <p>不少单位对数据出境与云端存储有明确限制。开源无代码开发平台永久免费提供完整的离线安装包与部署脚本，支持在物理服务器、虚拟机或容器集群中运行，数据库可复用企业已有的 MySQL、PostgreSQL 或达梦、人大金仓等国产实例。</p>
+        <ul class="check-list">
+          <li>Docker Compose 一键拉起，单机 4 核 8G 即可承载百人团队日常使用</li>
+          <li>支持内网离线安装，镜像与依赖包由官方提供校验方案</li>
+          <li>平台核心代码开放，安全团队可自行做代码审计与合规确认</li>
+          <li>备份策略简单透明：定时导出数据库与附件目录即可完成整体迁移</li>
+          <li>升级不锁版本，社区版与企业版共用同一套数据结构</li>
+        </ul>
+      </div>
+      <div class="shot">
+        <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=70" alt="开源无代码开发平台私有化部署架构与内网服务器环境示意" loading="lazy" width="1200" height="800">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="strip">
+      <h2>上线节奏，比想象中更快</h2>
+      <p>开元无代码开发平台永久免费的最大价值，是把“等排期”变成“当天就能试”。多数团队按下面的四步推进，一周内即可跑通第一个真实业务。</p>
+      <div class="grid grid-3">
+        <div class="metric"><b>01 梳理</b><span>确定一张主表与关键字段</span></div>
+        <div class="metric"><b>02 搭建</b><span>拖拽表单，配置列表与看板</span></div>
+        <div class="metric"><b>03 流转</b><span>编排审批节点与提醒规则</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Implementation</span>
+      <h2>四步上手零代码可视化开发</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <h3>梳理数据</h3>
+        <p>先用纸笔列出业务要记录什么、谁来填、谁来看，明确主表与关联子表的关系，避免一开始就把字段堆到几十个。</p>
+      </article>
+      <article class="step">
+        <h3>拖拽搭建</h3>
+        <p>在画布上放字段、调布局，实时预览电脑与手机两种视图。必填、校验与默认值在属性面板中一次设定。</p>
+      </article>
+      <article class="step">
+        <h3>编排流程</h3>
+        <p>按角色分配节点，设置金额或数量等条件分支，补上超时提醒与抄送规则，让流程自动推进而不用人工催办。</p>
+      </article>
+      <article class="step">
+        <h3>发布迭代</h3>
+        <p>先在小组内试用，收集反馈后调整字段与流程，再向全员发布。每次改动都可回滚，降低试错成本。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="free">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Free Forever</span>
+      <h2>永久免费承诺：功能不打折，限制说得清</h2>
+      <p>“免费”两个字容易含糊其辞，因此我们把边界写在明面上。社区版不设隐藏到期日，也不按提交量、流程次数收取额外费用，企业级应用搭建的核心能力全部可用。</p>
+    </div>
+    <div class="free-banner">
+      <div>
+        <h3>社区版 · 永久免费</h3>
+        <p>适合 5 至 200 人规模的团队，覆盖日常表单、审批与数据统计需求。可直接用于生产环境，也可作为内部系统的轻量承载层。</p>
+        <ul class="plan-list">
+          <li>可视化表单、列表、看板与流程引擎全部开放</li>
+          <li>不限应用数量，不限流程实例数量</li>
+          <li>私有化部署与离线安装均免费提供</li>
+          <li>开放接口与 Webhook 标准能力可用</li>
+          <li>官方文档、示例模板与版本更新持续提供</li>
+        </ul>
+      </div>
+      <div>
+        <div class="price-tag">¥0<small> / 永久</small></div>
+        <p style="margin-top:.6rem">若未来需要集团级多租户、专属审计与实施服务，可在同一套平台上平滑升级，无需重新建模与迁移数据。</p>
+        <button class="btn btn-primary" data-modal="trial" style="width:100%">获取安装包与试用指引</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Community News</span>
+      <h2>社区动态与版本观察</h2>
+      <p>来自共建团队的版本记录、实践复盘与活动信息，帮助你判断开源无代码开发平台永久免费如何持续演进。</p>
+    </div>
+    <div class="grid" id="newsList" style="gap:.85rem">
+      <article class="news-item" data-title="表单引擎 3.2 版本发布">
+        <div class="news-date"><b>26</b>11 月</div>
+        <div>
+          <h3>表单引擎 3.2 版本发布：子表联动与公式性能双提升</h3>
+          <p>本次更新让跨表引用更加顺手，子表新增行时自动带入主表字段，公式计算改为增量求值，万行数据的汇总速度提升约三倍。</p>
+          <div class="news-actions">
+            <button class="mini-btn like-btn">赞 <span class="count">128</span></button>
+            <button class="mini-btn save-btn">收藏</button>
+            <button class="mini-btn copy-btn" data-link="https://www.openfreeflow.com/#news">复制链接</button>
+          </div>
+        </div>
+      </article>
+      <article class="news-item" data-title="制造业巡检实践">
+        <div class="news-date"><b>18</b>11 月</div>
+        <div>
+          <h3>实践复盘：一家中型制造企业如何用免费版跑通巡检</h3>
+          <p>从纸质点检到移动端填报，三个月内上线六个车间场景。团队把最容易出错的设备编号做成扫码选择，使漏检率明显下降。</p>
+          <div class="news-actions">
+            <button class="mini-btn like-btn">赞 <span class="count">96</span></button>
+            <button class="mini-btn save-btn">收藏</button>
+            <button class="mini-btn copy-btn" data-link="https://www.openfreeflow.com/#news">复制链接</button>
+          </div>
+        </div>
+      </article>
+      <article class="news-item" data-title="权限模型升级说明">
+        <div class="news-date"><b>07</b>11 月</div>
+        <div>
+          <h3>权限模型升级：行级规则支持多条件组合</h3>
+          <p>自定义数据范围的表达式现在可以组合部门、标签与字段条件，管理员也能对每条规则生成可读说明，便于交接与审计。</p>
+          <div class="news-actions">
+            <button class="mini-btn like-btn">赞 <span class="count">74</span></button>
+            <button class="mini-btn save-btn">收藏</button>
+            <button class="mini-btn copy-btn" data-link="https://www.openfreeflow.com/#news">复制链接</button>
+          </div>
+        </div>
+      </article>
+      <article class="news-item" data-title="线上分享会回顾">
+        <div class="news-date"><b>25</b>10 月</div>
+        <div>
+          <h3>线上分享会回顾：零代码可视化开发如何与 ERP 共存</h3>
+          <p>需要明确的是，平台并不替代核心系统，而是承接那些变化快、颗粒度细、IT 排期跟不上的边缘流程，通过接口与主系统保持数据同步。</p>
+          <div class="news-actions">
+            <button class="mini-btn like-btn">赞 <span class="count">61</span></button>
+            <button class="mini-btn save-btn">收藏</button>
+            <button class="mini-btn copy-btn" data-link="https://www.openfreeflow.com/#news">复制链接</button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>关于免费与部署的常见疑问</h2>
+    </div>
+    <div id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">开源无代码开发平台永久免费是否包含全部功能？<span class="arrow" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>社区版包含可视化表单、流程引擎、数据看板、角色权限与开放接口等核心模块，没有功能阉割，也不限制应用数量与流程实例次数。差异主要体现在集团级多租户治理、专属审计日志与实施支持等增值服务上。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">零代码可视化开发适合哪些团队？<span class="arrow" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>适合 IT 人力紧张的中小企业、需要快速验证业务的信息化部门，以及希望把重复搭建工作下放给业务骨干的集团团队。对已有核心系统的企业，它更适合承接近似审批、登记、巡检这类变化频繁的协作流程。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">私有化部署对服务器配置要求高吗？<span class="arrow" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>单机 4 核 8G 即可支撑百人团队的日常使用，采用 Docker 部署时数据库可复用已有实例。若并发较高或附件较多，建议单独规划对象存储与备份空间。内网离线环境也可以完整安装。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">后续会突然改为收费吗？<span class="arrow" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>开源无代码开发平台永久免费是对社区版的长期承诺，版本更新与安全修复持续提供。商业版新增能力均在新版本中并行发布，已部署的社区实例可继续使用现有功能，不存在强制升级。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false">非技术人员真的能独立搭建吗？<span class="arrow" aria-hidden="true">＋</span></button>
+        <div class="faq-a"><p>简单表单与审批通常一两个小时内即可完成。复杂的条件分支和数据关联建议与 IT 同事一起设计一遍模型，之后的调整就可以交给业务人员自行完成，这也是开源无代码开发平台永久免费最常被验证的价值所在。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="card" style="text-align:center;padding:clamp(1.6rem,1rem + 2.4vw,2.6rem)">
+      <h2>把第一个业务搬上来，只需一顿午饭的时间</h2>
+      <p style="max-width:40em;margin:0 auto 1.2rem">下载安装包，按指引完成部署，选择一个你每天都在重复的登记流程开始试。开源无代码开发平台永久免费，试用不需要付费确认，也不需要电话回访。</p>
+      <div class="hero-actions" style="justify-content:center;margin-bottom:0">
+        <button class="btn btn-primary" data-modal="trial">获取安装包</button>
+        <a class="btn btn-ghost" href="#faq">继续了解细节</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>开源无代码开发平台永久免费</h4>
+        <p class="footer-note">以开放源码与可视化配置为核心，服务企业级应用搭建、表单流程与数据统计需求，支持零代码可视化开发与私有化部署。</p>
+      </div>
+      <div>
+        <h4>平台能力</h4>
+        <ul>
+          <li><a href="#capability">可视化表单建模</a></li>
+          <li><a href="#capability">流程与分支编排</a></li>
+          <li><a href="#capability">数据看板</a></li>
+          <li><a href="#capability">细粒度权限</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#deploy">私有化部署指南</a></li>
+          <li><a href="#free">永久免费说明</a></li>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#news">社区动态</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li>邮箱：hello@openfreeflow.example</li>
+          <li>社区：开源无代码开发者论坛</li>
+          <li>响应时间：工作日 9:00–18:00</li>
+        </ul>
+        <button class="btn btn-ghost" data-modal="contact" style="margin-top:.8rem">提交咨询</button>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 开源无代码社区 · 开源无代码开发平台永久免费</span>
+      <span>源码开放 · 社区版永久免费 · 支持私有化部署</span>
+    </div>
+  </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="modalMask" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <h3 id="modalTitle">获取安装包与试用指引</h3>
+    <p id="modalText">填写贵司常用邮箱后，我们会发送社区版安装包下载地址与部署文档链接，并附带一份快速上手清单。</p>
+    <p style="font-size:.86rem;color:var(--muted)">本页为演示环境，提交后仅在前端给出反馈，不会真实发送。</p>
+    <div class="close-row">
+      <button class="mini-btn" data-close="1">稍后再说</button>
+      <button class="btn btn-primary" id="modalConfirm">我已填写，提交</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  /* 移动端导航折叠 */
+  var navToggle=document.getElementById('navToggle');
+  var mainNav=document.getElementById('mainNav');
+  navToggle.addEventListener('click',function(){
+    var open=mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  mainNav.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click',function(){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    });
+  });
+
+  /* 当前锚点高亮 */
+  var navLinks=Array.prototype.slice.call(mainNav.querySelectorAll('a'));
+  var sections=navLinks.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function syncNav(){
+    var pos=window.scrollY+120, idx=0;
+    sections.forEach(function(s,i){ if(s && s.offsetTop<=pos) idx=i; });
+    navLinks.forEach(function(a,i){ a.classList.toggle('active', i===idx); });
+  }
+  window.addEventListener('scroll',syncNav,{passive:true});
+  syncNav();
+
+  /* 场景标签筛选 */
+  var chips=document.querySelectorAll('.chip');
+  var scenes=document.querySelectorAll('.scene-card');
+  var emptyTip=document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click',function(){
+      chips.forEach(function(c){c.classList.remove('active');c.setAttribute('aria-selected','false');});
+      chip.classList.add('active');chip.setAttribute('aria-selected','true');
+      var f=chip.dataset.filter, shown=0;
+      scenes.forEach(function(card){
+        var match=(f==='all'||card.dataset.cat===f);
+        card.classList.toggle('hidden',!match);
+        if(match) shown++;
+      });
+      emptyTip.classList.toggle('hidden',shown>0);
+    });
+  });
+
+  /* Toast */
+  var toast=document.getElementById('toast'),tTimer=null;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(tTimer);
+    tTimer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  /* 点赞与收藏 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var countEl=btn.querySelector('.count');
+      var n=parseInt(countEl.textContent,10);
+      if(btn.classList.contains('liked')){
+        btn.classList.remove('liked');
+        countEl.textContent=n-1;
+      }else{
+        btn.classList.add('liked');
+        countEl.textContent=n+1;
+        showToast('已为这条动态点赞');
+      }
+    });
+  });
+  document.querySelectorAll('.save-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var on=btn.classList.toggle('saved');
+      btn.textContent=on?'已收藏':'收藏';
+      showToast(on?'已加入收藏，可在个人中心查看':'已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var link=btn.dataset.link||location.href;
+      var done=function(){
+        btn.classList.add('copied');
+        btn.textContent='已复制';
+        showToast('链接已复制到剪贴板');
+        setTimeout(function(){btn.classList.remove('copied');btn.textContent='复制链接';},1800);
+      };
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done,function(){fallback(link,done);});
+      }else{ fallback(link,done); }
+    });
+  });
+  function fallback(text,cb){
+    var ta=document.createElement('textarea');
+    ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);cb();
+  }
+
+  /* FAQ 展开折叠 */
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    var q=item.querySelector('.faq-q');
+    q.addEventListener('click',function(){
+      var open=item.classList.toggle('open');
+      q.setAttribute('aria-expanded',open?'true':'false');
+    });
+  });
+
+  /* 弹窗 */
+  var mask=document.getElementById('modalMask');
+  var modalTitle=document.getElementById('modalTitle');
+  var modalText=document.getElementById('modalText');
+  var lastFocus=null;
+  var contents={
+    trial:{title:'获取安装包与试用指引',text:'填写贵司常用邮箱后，我们会发送社区版安装包下载地址与部署文档链接，并附带一份快速上手清单。'},
+    contact:{title:'预约产品演示',text:'留下你希望优先解决的两个业务场景，我们会安排一次三十分钟的线上演示，重点展示对应场景的搭建过程。'}
+  };
+  document.querySelectorAll('[data-modal]').forEach(function(btn){
+    btn.addEventListener('click',function(e){
+      e.preventDefault();
+      var key=btn.dataset.modal;
+      var c=contents[key]||contents.trial;
+      modalTitle.textContent=c.title;
+      modalText.textContent=c.text;
+      lastFocus=document.activeElement;
+      mask.classList.add('show');
+    });
+  });
+  function closeModal(){
+    mask.classList.remove('show');
+    if(lastFocus) lastFocus.focus();
+  }
+  mask.addEventListener('click',function(e){ if(e.target===mask) closeModal(); });
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',closeModal);});
+  document.getElementById('modalConfirm').addEventListener('click',function(){
+    closeModal();
+    showToast('已收到你的信息，请留意邮箱回执');
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&mask.classList.contains('show')) closeModal();
+  });
+
+  /* 回到顶部 */
+  var backTop=document.getElementById('backTop');
+  window.addEventListener('scroll',function(){
+    backTop.classList.toggle('show',window.scrollY>520);
+  },{passive:true});
+  backTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+
+  /* 新闻标题关键词过滤器（供键盘用户快速定位） */
+  var searchInput=document.createElement('input');
+  searchInput.type='search';
+  searchInput.setAttribute('aria-label','在社区动态中搜索关键词');
+  searchInput.placeholder='在社区动态中搜索关键词，例如：权限、巡检';
+  searchInput.style.cssText='width:100%;max-width:420px;padding:.65rem 1rem;border-radius:12px;border:1px solid #e3e8f0;font-size:.95rem;margin-bottom:1.1rem;outline:none;';
+  var newsList=document.getElementById('newsList');
+  newsList.parentNode.insertBefore(searchInput,newsList);
+  searchInput.addEventListener('input',function(){
+    var kw=searchInput.value.trim().toLowerCase();
+    var items=newsList.querySelectorAll('.news-item');
+    var visible=0;
+    items.forEach(function(it){
+      var hit=!kw||(it.dataset.title||'').toLowerCase().indexOf(kw)>-1||it.textContent.toLowerCase().indexOf(kw)>-1;
+      it.classList.toggle('hidden',!hit);
+      if(hit) visible++;
+    });
+    if(visible===0){ showToast('没有匹配的动态，换个关键词试试'); }
+  });
+})();
+</script>
+</body>
+</html>
