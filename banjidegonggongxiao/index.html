@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>班级的公共小0(肉)_班级的公共小0(肉)社团_校园班级小0(肉)文化</title>
+<meta name="description" content="班级的公共小0(肉)校园文化站，记录班级的公共小0(肉)活动、社团作品与成长故事，提供报名、投稿与专属周边，欢迎同学参与其中。">
+<meta name="keywords" content="班级的公共小0(肉),班级的公共小0(肉)社团,校园班级小0(肉)文化">
+<meta property="og:title" content="班级的公共小0(肉)_班级的公共小0(肉)社团_校园班级小0(肉)文化">
+<meta property="og:description" content="班级的公共小0(肉)校园文化站，记录班级的公共小0(肉)活动、社团作品与成长故事，提供报名、投稿与专属周边。">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#0f6f6c;
+  --brand-dark:#0a4f4d;
+  --brand-light:#e3f3f2;
+  --accent:#e07a3f;
+  --accent-light:#fdeee3;
+  --ink:#16211f;
+  --ink-soft:#3d4b48;
+  --muted:#6a7875;
+  --line:#d7e2e0;
+  --bg:#f5faf9;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 8px 26px rgba(15,111,108,.10);
+  --shadow-hover:0 14px 38px rgba(15,111,108,.18);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:clamp(15px,1.05vw,17px);
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand-dark);text-decoration:none;}
+a:hover{text-decoration:underline;}
+h1,h2,h3{line-height:1.3;margin:0 0 .6em;}
+h1{font-size:clamp(1.7rem,3.4vw,2.7rem);letter-spacing:.5px;}
+h2{font-size:clamp(1.35rem,2.3vw,1.95rem);}
+h3{font-size:clamp(1.05rem,1.5vw,1.25rem);}
+p{margin:0 0 1em;color:var(--ink-soft);}
+ul{margin:0;padding-left:1.15em;}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px;}
+.skip{
+  position:absolute;left:-999px;top:0;background:var(--brand);color:#fff;
+  padding:.6rem 1rem;z-index:999;border-radius:0 0 8px 0;
+}
+.skip:focus{left:0;}
+.wrap{width:min(1180px,92vw);margin-inline:auto;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;gap:1rem;
+  padding:.7rem 0;
+}
+.logo{
+  font-weight:800;font-size:clamp(1rem,1.5vw,1.22rem);
+  color:var(--brand-dark);letter-spacing:.3px;
+  display:flex;align-items:center;gap:.55rem;text-decoration:none;
+  white-space:nowrap;
+}
+.logo:hover{text-decoration:none;}
+.logo-mark{
+  width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:.9rem;font-weight:800;
+}
+.logo span.txt{overflow:hidden;text-overflow:ellipsis;}
+.nav-toggle{
+  margin-left:auto;display:none;
+  background:var(--brand-light);border:1px solid var(--line);
+  color:var(--brand-dark);font-weight:700;font-size:.9rem;
+  padding:.45rem .8rem;border-radius:10px;cursor:pointer;
+}
+.nav{display:flex;align-items:center;gap:.15rem;margin-left:auto;flex-wrap:wrap;}
+.nav a{
+  padding:.42rem .72rem;border-radius:9px;font-size:.93rem;font-weight:600;
+  color:var(--ink-soft);transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-light);color:var(--brand-dark);text-decoration:none;}
+.nav a.active{background:var(--brand);color:#fff;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(circle at 86% 12%,rgba(224,122,63,.18),transparent 45%),
+    linear-gradient(160deg,#eaf6f5 0%,#f5faf9 55%,#fdf1e7 100%);
+  padding:clamp(2.4rem,6vw,4.6rem) 0 clamp(2rem,4vw,3rem);
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,3vw,3rem);
+  align-items:center;
+}
+.eyebrow{
+  display:inline-block;background:var(--accent-light);color:#b1511e;
+  font-size:.82rem;font-weight:700;padding:.3rem .8rem;border-radius:999px;
+  margin-bottom:1rem;letter-spacing:.5px;
+}
+.hero h1 em{font-style:normal;color:var(--brand);}
+.hero-lead{font-size:1.03rem;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.72rem 1.35rem;border-radius:12px;
+  font-weight:700;font-size:.95rem;cursor:pointer;
+  border:1px solid transparent;transition:transform .18s,box-shadow .2s,background .2s;
+  font-family:inherit;
+}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:var(--shadow);}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-2px);box-shadow:var(--shadow-hover);text-decoration:none;}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line);}
+.btn-ghost:hover{background:var(--brand-light);transform:translateY(-2px);text-decoration:none;}
+.hero-figure{border-radius:22px;overflow:hidden;box-shadow:var(--shadow-hover);}
+.hero-figure img{aspect-ratio:4/3;object-fit:cover;width:100%;}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1.6rem;
+}
+.stat{
+  background:rgba(255,255,255,.82);border:1px solid var(--line);
+  border-radius:14px;padding:.75rem .6rem;text-align:center;
+}
+.stat b{display:block;font-size:1.28rem;color:var(--brand-dark);line-height:1.2;}
+.stat span{font-size:.78rem;color:var(--muted);}
+
+/* section base */
+section{padding:clamp(2.2rem,5vw,4rem) 0;}
+.section-head{max-width:760px;margin-bottom:1.8rem;}
+.section-head .kicker{
+  color:var(--accent);font-weight:800;font-size:.82rem;letter-spacing:1.5px;
+  text-transform:uppercase;display:block;margin-bottom:.4rem;
+}
+.section-head p{font-size:.98rem;}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+
+/* about grid */
+.about-grid{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:start;
+}
+.about-cards{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+.mini-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.1rem;box-shadow:var(--shadow);
+  transition:transform .2s,box-shadow .2s;
+}
+.mini-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);}
+.mini-card h3{font-size:1rem;margin-bottom:.35rem;color:var(--brand-dark);}
+.mini-card p{font-size:.9rem;margin:0;}
+.pill-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;padding:0;list-style:none;}
+.pill-list li{
+  background:var(--brand-light);color:var(--brand-dark);
+  font-size:.83rem;font-weight:600;padding:.32rem .78rem;border-radius:999px;
+}
+
+/* filter tabs + cards */
+.toolbar{
+  display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;
+  margin-bottom:1.4rem;
+}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;}
+.filter-btn{
+  background:#fff;border:1px solid var(--line);color:var(--ink-soft);
+  padding:.42rem .95rem;border-radius:999px;font-size:.88rem;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.filter-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+.filter-btn.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-box{
+  display:flex;align-items:center;gap:.4rem;background:#fff;
+  border:1px solid var(--line);border-radius:999px;padding:.32rem .5rem .32rem .85rem;
+}
+.search-box input{
+  border:0;background:transparent;font-family:inherit;font-size:.9rem;
+  color:var(--ink);width:150px;outline:none;padding:.2rem 0;
+}
+.search-box button{
+  border:0;background:var(--brand);color:#fff;border-radius:999px;
+  padding:.3rem .8rem;font-size:.82rem;font-weight:700;cursor:pointer;font-family:inherit;
+}
+.search-empty{
+  display:none;text-align:center;padding:1.6rem;color:var(--muted);
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+}
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem;
+}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+}
+.card:hover,.card:focus-within{transform:translateY(-6px);box-shadow:var(--shadow-hover);border-color:#bfdedc;}
+.card-media{position:relative;overflow:hidden;}
+.card-media img{aspect-ratio:16/10;object-fit:cover;width:100%;transition:transform .5s;}
+.card:hover .card-media img{transform:scale(1.05);}
+.card-tag{
+  position:absolute;left:.7rem;top:.7rem;background:rgba(255,255,255,.92);
+  color:var(--brand-dark);font-size:.75rem;font-weight:800;padding:.22rem .6rem;border-radius:999px;
+}
+.card-body{padding:1.05rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+.card-body h3{margin:0;font-size:1.05rem;}
+.card-body p{font-size:.9rem;margin:0;flex:1;}
+.card-meta{display:flex;align-items:center;gap:.8rem;font-size:.82rem;color:var(--muted);flex-wrap:wrap;}
+.card-actions{
+  display:flex;align-items:center;gap:.6rem;padding-top:.6rem;border-top:1px solid var(--line);
+  margin-top:.2rem;flex-wrap:wrap;
+}
+.like-btn,.fav-btn,.share-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:var(--brand-light);border:1px solid transparent;color:var(--brand-dark);
+  font-size:.82rem;font-weight:700;padding:.34rem .72rem;border-radius:999px;
+  cursor:pointer;font-family:inherit;transition:all .18s;
+}
+.like-btn:hover,.fav-btn:hover,.share-btn:hover{background:#d3ecea;}
+.like-btn.liked{background:#fbe3d6;color:#b1511e;}
+.fav-btn.faved{background:#fbe3d6;color:#b1511e;}
+.share-btn{background:#fff;border-color:var(--line);color:var(--ink-soft);}
+.share-btn:hover{border-color:var(--brand);color:var(--brand-dark);}
+
+/* timeline */
+.timeline{position:relative;margin-top:.6rem;padding-left:1.4rem;border-left:2px solid var(--line);}
+.tl-item{position:relative;padding:0 0 1.5rem .6rem;}
+.tl-item::before{
+  content:"";position:absolute;left:-1.62rem;top:.45rem;width:12px;height:12px;
+  border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #fdeee3;
+}
+.tl-item h3{margin:0 0 .25rem;font-size:1rem;color:var(--brand-dark);}
+.tl-item p{margin:0;font-size:.9rem;}
+.tl-date{font-size:.78rem;color:var(--muted);font-weight:700;letter-spacing:.5px;}
+
+/* story split */
+.story-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(1.4rem,3vw,2.6rem);align-items:center;}
+.story-grid img{border-radius:20px;box-shadow:var(--shadow-hover);aspect-ratio:5/4;object-fit:cover;width:100%;}
+
+/* faq */
+.faq-list{display:grid;gap:.7rem;max-width:900px;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:transparent;border:0;font-family:inherit;
+  font-size:.98rem;font-weight:700;color:var(--ink);padding:.95rem 1.1rem;
+  cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q:hover{background:var(--brand-light);}
+.faq-q .ico{color:var(--brand);font-size:1.1rem;transition:transform .22s;flex:0 0 auto;}
+.faq-item.open .faq-q .ico{transform:rotate(45deg);}
+.faq-a{display:none;padding:0 1.1rem 1.05rem;font-size:.92rem;color:var(--ink-soft);}
+.faq-item.open .faq-a{display:block;}
+
+/* join / cta */
+.cta{
+  background:linear-gradient(135deg,var(--brand-dark),var(--brand));
+  color:#fff;border-radius:24px;padding:clamp(1.8rem,4vw,3rem);
+  position:relative;overflow:hidden;
+}
+.cta::after{
+  content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;
+  background:rgba(224,122,63,.35);border-radius:50%;
+}
+.cta h2{color:#fff;position:relative;}
+.cta p{color:rgba(255,255,255,.88);position:relative;max-width:640px;}
+.cta-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.3rem;position:relative;}
+.cta .btn-primary{background:#fff;color:var(--brand-dark);}
+.cta .btn-primary:hover{background:var(--accent-light);color:#b1511e;}
+.cta .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.6);}
+.cta .btn-ghost:hover{background:rgba(255,255,255,.14);}
+
+/* footer */
+footer{
+  background:#0b2b2a;color:#cfe3e1;padding:clamp(2rem,4vw,3rem) 0 1.2rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:1.6rem;}
+footer h3{color:#fff;font-size:1rem;margin-bottom:.6rem;}
+footer p{color:#a8c4c2;font-size:.9rem;}
+footer ul{list-style:none;padding:0;display:grid;gap:.4rem;}
+footer a{color:#cfe3e1;font-size:.9rem;}
+footer a:hover{color:#fff;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.6rem;padding-top:1rem;
+  font-size:.82rem;color:#8fb0ae;display:flex;flex-wrap:wrap;gap:.6rem;justify-content:space-between;
+}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:1.6rem;transform:translate(-50%,140%);
+  background:#0b2b2a;color:#fff;padding:.7rem 1.2rem;border-radius:999px;
+  font-size:.88rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.25);
+  transition:transform .3s cubic-bezier(.2,.9,.3,1.2);z-index:200;pointer-events:none;
+  max-width:88vw;text-align:center;
+}
+.toast.show{transform:translate(-50%,0);}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;z-index:120;
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);
+  background:#fff;color:var(--brand-dark);font-size:1.1rem;font-weight:800;
+  cursor:pointer;box-shadow:var(--shadow);opacity:0;visibility:hidden;
+  transition:opacity .25s,transform .25s,visibility .25s;
+}
+.to-top.show{opacity:1;visibility:visible;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-light);}
+
+/* modal */
+.modal-mask{
+  position:fixed;inset:0;background:rgba(10,40,38,.55);z-index:300;
+  display:none;align-items:center;justify-content:center;padding:1.2rem;
+}
+.modal-mask.open{display:flex;}
+.modal{
+  background:#fff;border-radius:18px;max-width:460px;width:100%;
+  padding:1.5rem;box-shadow:0 24px 60px rgba(0,0,0,.3);position:relative;
+  animation:pop .22s ease;
+}
+@keyframes pop{from{transform:scale(.94);opacity:.4}to{transform:scale(1);opacity:1}}
+.modal h3{margin-top:0;color:var(--brand-dark);}
+.modal p{font-size:.93rem;}
+.modal label{display:block;font-size:.85rem;font-weight:700;margin:.7rem 0 .25rem;color:var(--ink-soft);}
+.modal input,.modal textarea,.modal select{
+  width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:.9rem;color:var(--ink);background:#fbfefe;
+}
+.modal textarea{min-height:86px;resize:vertical;}
+.modal-close{
+  position:absolute;right:.8rem;top:.6rem;border:0;background:transparent;
+  font-size:1.4rem;line-height:1;color:var(--muted);cursor:pointer;
+}
+.modal-close:hover{color:var(--brand-dark);}
+.modal-actions{display:flex;gap:.6rem;margin-top:1.1rem;justify-content:flex-end;flex-wrap:wrap;}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .story-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .nav{
+    display:none;width:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:.5rem;margin-top:.6rem;gap:.15rem;
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.6rem .8rem;}
+  .header-inner{flex-wrap:wrap;}
+  .logo{max-width:78%;}
+  .hero-stats{grid-template-columns:1fr;gap:.6rem;}
+  .stat{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:.7rem 1rem;}
+  .stat b{font-size:1.05rem;}
+  .about-cards{grid-template-columns:1fr;}
+  .search-box input{width:120px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .toolbar{flex-direction:column;align-items:stretch;}
+  .search-box{justify-content:space-between;}
+  .search-box input{width:100%;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;}
+  html{scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="班级的公共小0(肉) 首页">
+      <span class="logo-mark" aria-hidden="true">0</span>
+      <span class="txt">班级的公共小0(肉)</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">☰ 菜单</button>
+    <nav class="nav" id="siteNav" aria-label="主导航">
+      <a href="#about">关于我们</a>
+      <a href="#works">活动档案</a>
+      <a href="#calendar">年度路线</a>
+      <a href="#story">成长故事</a>
+      <a href="#faq">常见问题</a>
+      <a href="#join">加入方式</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="top"></div>
+
+  <!-- Hero -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">校园班级文化共建项目</span>
+        <h1 id="heroTitle">班级的公共小0(肉)：把每一间教室的公共记忆养大</h1>
+        <p class="hero-lead">班级的公共小0(肉) 是一套由学生自发维护的班级公共空间与内容协作机制。我们用一个专属符号、一块公共角落、一份共享档案，把零散的班级日常累积成可以翻阅、可以回味的共同作品。从开学第一周到毕业季，每一次记录、每一张照片、每一段留言，都属于全班。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#works">查看活动档案</a>
+          <button class="btn btn-ghost" id="openSubmitHero" type="button">我要投稿</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b id="statClasses">128</b><span>参与班级</span></div>
+          <div class="stat"><b id="statWorks">46</b><span>收录活动</span></div>
+          <div class="stat"><b id="statMembers">3,600+</b><span>留痕同学</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1100&q=70"
+             alt="同学们围坐在教室长桌旁讨论班级的公共小0(肉)活动策划方案" loading="eager" width="1100" height="825">
+      </figure>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="alt" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">About</span>
+        <h2 id="aboutTitle">什么是班级的公共小0(肉)</h2>
+        <p>它不是一个人的作品集，而是全班共同署名的一份长期项目。班级的公共小0(肉) 把“公共”二字落在具体动作上：有人整理照片，有人写文字，有人负责布置那面墙，也有人只是每天路过时顺手把它扶正。四种角色合起来，才是完整的班级的公共小0(肉)。</p>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p>我们把班级的公共小0(肉) 定义为“可复用的班级资产”。它需要持续输入，也需要被反复看见：每月的公共日、每学期的一次整理、每学年的交接仪式，共同保证这份资产不会随着某位同学的离开而消失。相比一次性的班会活动，班级的公共小0(肉) 更看重时间的连续性——三个月后再回看，同学们能指着照片说出当时发生了什么。</p>
+          <p>在内容层面，班级的公共小0(肉) 鼓励真实、具体、有细节的表达。与其写“今天我们很开心”，不如记录“下午第三节课后，靠窗那张桌子被我们擦了三遍”。这些具体的片段叠加起来，构成班级的公共小0(肉) 最耐读的部分。我们也为不同年级准备了不同的记录工具与模板，让新班级可以在一天内完成搭建。</p>
+          <p>同时，班级的公共小0(肉) 坚持轻量可持续：不强制时长，不追加复杂流程，只用最少数量的规则换取最长期限的参与。任何人只要留下一次记录，就等于给全班贡献了一段可被搜索、可被引用的公共记忆。</p>
+          <ul class="pill-list" aria-label="班级的公共小0(肉)关键词标签">
+            <li>共享档案</li>
+            <li>公共角落</li>
+            <li>月度公共日</li>
+            <li>交接仪式</li>
+            <li>共同署名</li>
+            <li>低门槛参与</li>
+          </ul>
+        </div>
+        <div class="about-cards">
+          <article class="mini-card">
+            <h3>一块角落</h3>
+            <p>教室后墙的两平方米，用来张贴照片、手写便签与当月主题，是班级的公共小0(肉) 最直观的物理形态。</p>
+          </article>
+          <article class="mini-card">
+            <h3>一份档案</h3>
+            <p>按月份归档的文字与影像，可检索、可回溯，毕业时整本打印交付，成为班级的公共小0(肉) 实体册。</p>
+          </article>
+          <article class="mini-card">
+            <h3>一个公共日</h3>
+            <p>每月固定一天，集中更新内容、清理角落、整理档案，把零散维护变成有节奏的共同动作。</p>
+          </article>
+          <article class="mini-card">
+            <h3>一次交接</h3>
+            <p>学年末由高年级向低年级交出档案与角落管理权，让班级的公共小0(肉) 跨年级延续。</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works -->
+  <section id="works" aria-labelledby="worksTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Archive</span>
+        <h2 id="worksTitle">班级的公共小0(肉) 活动档案</h2>
+        <p>这里收录了各班级提交并经过整理的班级的公共小0(肉) 活动记录。可以按类型筛选，也可以直接搜索关键词，找到你所在班级的条目。</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="活动类型筛选">
+          <button class="filter-btn active" data-filter="all" type="button">全部</button>
+          <button class="filter-btn" data-filter="photo" type="button">影像记录</button>
+          <button class="filter-btn" data-filter="wall" type="button">角落布置</button>
+          <button class="filter-btn" data-filter="handover" type="button">交接仪式</button>
+          <button class="filter-btn" data-filter="book" type="button">作品整理</button>
+        </div>
+        <form class="search-box" id="searchForm" role="search">
+          <label class="skip" for="searchInput">搜索活动档案</label>
+          <input id="searchInput" type="search" placeholder="搜索班级或主题" autocomplete="off">
+          <button type="submit">筛选</button>
+        </form>
+      </div>
+
+      <div class="cards" id="cardList">
+        <article class="card" data-type="photo" data-title="高一七班 三月公共日影像记录">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=70"
+                 alt="高一七班同学在教室内整理班级的公共小0(肉)照片墙" loading="lazy" width="800" height="500">
+            <span class="card-tag">影像记录</span>
+          </div>
+          <div class="card-body">
+            <h3>三月公共日影像记录</h3>
+            <p>高一七班用半天时间把后墙的照片重新排版，按月份分区，并在每张照片下补上日期与参与者署名。</p>
+            <div class="card-meta"><span>高一七班</span><span>2026-03-12</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-count="36" type="button">♡ 36</button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <button class="share-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="wall" data-title="高一七班 二月角落布置与统一色卡">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=70"
+                 alt="教室角落张贴的班级的公共小0(肉)手写便签与色卡说明" loading="lazy" width="800" height="500">
+            <span class="card-tag">角落布置</span>
+          </div>
+          <div class="card-body">
+            <h3>二月角落布置与统一色卡</h3>
+            <p>为新学期制定统一配色：青绿主色配暖橘点缀，避免杂乱，让整面角落一眼看上去整齐又有温度。</p>
+            <div class="card-meta"><span>高一七班</span><span>2026-02-20</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-count="24" type="button">♡ 24</button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <button class="share-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="handover" data-title="高二三班 学年末交接仪式">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=70"
+                 alt="高二三班与低年级同学在走廊上完成班级的公共小0(肉)档案交接" loading="lazy" width="800" height="500">
+            <span class="card-tag">交接仪式</span>
+          </div>
+          <div class="card-body">
+            <h3>学年末交接仪式</h3>
+            <p>档案册、角落工具包与记录模板一并移交，附上一封写给下一届的使用说明，完成跨年级延续。</p>
+            <div class="card-meta"><span>高二三班</span><span>2026-06-28</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-count="51" type="button">♡ 51</button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <button class="share-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="book" data-title="毕业季整册装订与借阅制度">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=70"
+                 alt="同学翻阅装订成册的班级的公共小0(肉)记录本" loading="lazy" width="800" height="500">
+            <span class="card-tag">作品整理</span>
+          </div>
+          <div class="card-body">
+            <h3>毕业季整册装订与借阅制度</h3>
+            <p>把三年记录按学期装订成册，设两名登记员负责借阅登记，让文档在班级之间有合理流转。</p>
+            <div class="card-meta"><span>高三五班</span><span>2026-05-18</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-count="42" type="button">♡ 42</button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <button class="share-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="photo" data-title="四月公共日 集体合影与人物注脚">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=70"
+                 alt="班级同学在操场合影，记录班级的公共小0(肉)四月公共日" loading="lazy" width="800" height="500">
+            <span class="card-tag">影像记录</span>
+          </div>
+          <div class="card-body">
+            <h3>集体合影与人物注脚</h3>
+            <p>合影之外，另附一页人物注脚，写清每位同学在这份档案里做了哪件小事，避免“只剩一张合照”。</p>
+            <div class="card-meta"><span>初三二班</span><span>2026-04-09</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-count="29" type="button">♡ 29</button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <button class="share-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-type="wall" data-title="九月换届 新学期角落重启指南">
+          <div class="card-media">
+            <img src="https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=800&q=70"
+                 alt="新学期教室后墙重新布置的班级的公共小0(肉)角落" loading="lazy" width="800" height="500">
+            <span class="card-tag">角落布置</span>
+          </div>
+          <div class="card-body">
+            <h3>新学期角落重启指南</h3>
+            <p>用三张纸、两种颜色、一个固定位置完成角落重启，给出可直接照做的步骤清单与常见问题处理。</p>
+            <div class="card-meta"><span>初一四班</span><span>2026-09-03</span></div>
+            <div class="card-actions">
+              <button class="like-btn" data-count="18" type="button">♡ 18</button>
+              <button class="fav-btn" type="button">☆ 收藏</button>
+              <button class="share-btn" type="button">复制链接</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="search-empty" id="searchEmpty">没有找到匹配的活动档案，试试更换关键词或切换筛选类型。</p>
+    </div>
+  </section>
+
+  <!-- Calendar -->
+  <section id="calendar" class="alt" aria-labelledby="calendarTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Calendar</span>
+        <h2 id="calendarTitle">年度路线：一年四次的固定节奏</h2>
+        <p>班级的公共小0(肉) 之所以能长期存活，靠的不是激情而是节奏。我们把一年拆成四次固定动作，每次只需要一到两节课的时间。</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <span class="tl-date">九月 · 开学周</span>
+          <h3>角落重启</h3>
+          <p>新班级在开学一周内完成角落位置、配色与本月主题的确认，并把记录模板分发到每位同学手中。此时的重点是“让所有人知道它存在”。</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-date">十一月 · 期中后</span>
+          <h3>第一次公共日</h3>
+          <p>集中补充十月至十一月的记录，清理过期便签，检查照片是否重影或反光。值班同学当场完成一轮归档，避免内容堆积到学期末。</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-date">三月 · 春季开学</span>
+          <h3>主题更新与人物注脚</h3>
+          <p>更换新一期的主题视觉，并为上学期的照片补写人物注脚。文字部分由两到三位同学分工完成，确保每张照片都能被读懂。</p>
+        </div>
+        <div class="tl-item">
+          <span class="tl-date">六月 · 学年末</span>
+          <h3>整册装订与交接</h3>
+          <p>把全年内容整理成册，打印两份：一份留在班级，一份交给下一届。交接仪式上说明常见故障的处理方式，减少新一届的试错成本。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story -->
+  <section id="story" aria-labelledby="storyTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Story</span>
+        <h2 id="storyTitle">成长故事：从一面墙到一本档案</h2>
+      </div>
+      <div class="story-grid">
+        <figure>
+          <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=900&q=70"
+               alt="同学们在图书馆翻看整理成册的班级的公共小0(肉)档案" loading="lazy" width="900" height="720">
+        </figure>
+        <div>
+          <p>最初它只是教室后墙的一小块空地。第一学期，班长贴了三张照片，很快就被值日生当作杂物遮挡。第二学期，我们换了个做法：在角落下方留出一条三十厘米宽的窄台，专门放当月的照片与便签，任何人路过都能随手翻动。这个小小的改动，让班级的公共小0(肉) 第一次真正“活”了起来。</p>
+          <p>到了第三个学期，我们发现问题的重点不在墙上，而在“看不见”的部分：照片拍完放在某位同学的手机里，文字写了存在自己的备忘录里，一旦换人整理就断了线。于是档案规则被写下来：任何内容必须在七天之内上传到公共记录，照片命名统一使用日期加事件，文字限定在一百五十字以内，越简单越容易坚持。</p>
+          <p>转折发生在一次跨班交流。隔壁班借用了我们的模板，一周之内就搭起了自己的班级的公共小0(肉)，并反馈说最有用的是那份“交接说明”。从此，我们把班级的公共小0(肉) 交由公开的模板来维护，而不是某一个具体的同学。两年之后，第一本完整的档案册被打印出来，厚得像一本小书，封面只写了一行字：这是我们班的公共记忆。</p>
+          <p>很多同学后来回忆说，记不清某次考试的名次，却记得档案里那张被贴歪的照片。这正是班级的公共小0(肉) 想留下的东西——它不评价谁更优秀，只负责证明我们确实在一起待过一段时间，并且认真地对待过这段时间。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="alt" aria-labelledby="faqTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">FAQ</span>
+        <h2 id="faqTitle">关于班级的公共小0(肉) 的常见问题</h2>
+        <p>下面这些问题来自各班级在搭建过程中重复提出的疑问，答案经过多轮实践验证。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">需要专门的经费吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a">基本不需要。角落位置、便签、双面胶与照片打印构成主要成本，多数班级用班费中的极小比例即可覆盖。模板与记录表都是可自由复制的，不产生额外费用。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">没有人愿意负责怎么办？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a">把维护拆成四个小角色：照片整理、文字补写、角落布置、档案归档，每个角色每月只占用半小时以内。角色可以轮换，也可以由同一人兼两职。关键是先让一件事跑起来，再看需要补哪一环。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">照片涉及他人肖像如何处理？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a">张贴前由被拍摄同学确认，涉及公开传播的部分单独征求同意。档案册内页保留调换余地，同学可以申请撤下自己的照片。规则从一开始就写清楚，能大幅减少后续纠纷。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">中途断更了还能恢复吗？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a">能。最常见的方式是补一次“回顾式公共日”：不按顺序填补空缺，而是用一页纸概括缺失的那段时间发生过的重要事件。班级的公共小0(肉) 允许不完整，但需要保持连续。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">如何申请成为记录班级？<span class="ico" aria-hidden="true">+</span></button>
+          <div class="faq-a">点击页面中的投稿按钮，填写班级名称、负责人联系方式与预期参与的月度公共日时间，我们会在一周内回复模板与启动指引。首月不设门槛，完成一次公共日即可正式归档。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Join -->
+  <section id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta">
+        <h2 id="joinTitle">加入班级的公共小0(肉)</h2>
+        <p>无论你是刚组建的新班级，还是想给三年时光留一本实体档案，都可以从一次公共日开始。带上手机里那些没发出过的照片，带上几支笔，两个小时就能搭起属于你们班的公共角落。</p>
+        <div class="cta-actions">
+          <button class="btn btn-primary" id="openSubmit" type="button">提交班级投稿</button>
+          <button class="btn btn-ghost" id="copySite" type="button">复制本页链接</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <h3>班级的公共小0(肉)</h3>
+      <p>一个由学生自发维护的班级公共空间与内容协作项目，用持续的记录替代一次性的活动，让班级的公共记忆得以留存与传递。</p>
+    </div>
+    <div>
+      <h3>快速导航</h3>
+      <ul>
+        <li><a href="#about">关于项目</a></li>
+        <li><a href="#works">活动档案</a></li>
+        <li><a href="#calendar">年度路线</a></li>
+        <li><a href="#story">成长故事</a></li>
+        <li><a href="#faq">常见问题</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>参与方式</h3>
+      <ul>
+        <li><a href="#join">提交班级投稿</a></li>
+        <li><a href="#calendar">报名下一个公共日</a></li>
+        <li><a href="#works">查看已归档案例</a></li>
+        <li><a href="#faq">获取搭建模板</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 班级的公共小0(肉) 校园文化站 · 内容由参与班级共同署名</span>
+    <span>更新于 2026年12月3日</span>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal-mask" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" aria-label="关闭弹窗" data-close>×</button>
+    <h3 id="submitTitle">提交班级投稿</h3>
+    <p>填写班级信息与想记录的主题，我们会在一周内回复模板与启动指引。</p>
+    <form id="submitForm">
+      <label for="fClass">班级名称</label>
+      <input id="fClass" name="class" type="text" placeholder="例如：高一七班" required>
+      <label for="fTopic">投稿主题</label>
+      <input id="fTopic" name="topic" type="text" placeholder="例如：三月公共日影像记录" required>
+      <label for="fType">内容类型</label>
+      <select id="fType" name="type">
+        <option value="影像记录">影像记录</option>
+        <option value="角落布置">角落布置</option>
+        <option value="交接仪式">交接仪式</option>
+        <option value="作品整理">作品整理</option>
+      </select>
+      <label for="fDesc">内容说明</label>
+      <textarea id="fDesc" name="desc" placeholder="简单描述这次班级的公共小0(肉)活动发生了什么"></textarea>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" type="button" data-close>取消</button>
+        <button class="btn btn-primary" type="submit">提交</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"Organization",
+  "name":"班级的公共小0(肉)",
+  "alternateName":"班级的公共小0(肉)校园文化站",
+  "description":"班级的公共小0(肉)是由学生自发维护的班级公共空间与内容协作项目，记录班级的公共小0(肉)活动、社团作品与成长故事。",
+  "url":"https://example.com/banji-gonggong-xiao0-rou",
+  "foundingDate":"2024",
+  "areaServed":"中国大陆校园",
+  "sameAs":["https://example.com/banji-gonggong-xiao0-rou/archive"]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"班级的公共小0(肉)",
+  "url":"https://example.com/banji-gonggong-xiao0-rou",
+  "inLanguage":"zh-CN",
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://example.com/banji-gonggong-xiao0-rou?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"班级的公共小0(肉)需要专门的经费吗？","acceptedAnswer":{"@type":"Answer","text":"基本不需要，角落位置、便签与照片打印即可覆盖，模板与记录表可自由复制。"}},
+    {"@type":"Question","name":"班级的公共小0(肉)没有人愿意负责怎么办？","acceptedAnswer":{"@type":"Answer","text":"把维护拆成照片整理、文字补写、角落布置、档案归档四个小角色，每月仅占半小时以内。"}},
+    {"@type":"Question","name":"班级的公共小0(肉)照片涉及他人肖像如何处理？","acceptedAnswer":{"@type":"Answer","text":"张贴前需被拍摄同学确认，公开传播单独征求意见，档案册内页保留调换余地。"}},
+    {"@type":"Question","name":"班级的公共小0(肉)中途断更了还能恢复吗？","acceptedAnswer":{"@type":"Answer","text":"可以补一次回顾式公共日，用一页纸概括缺失时间段的重要事件，保持内容连续。"}}
+  ]
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var siteNav = document.getElementById('siteNav');
+  navToggle.addEventListener('click', function(){
+    var open = siteNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.textContent = open ? '× 收起' : '☰ 菜单';
+  });
+  siteNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      siteNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+      navToggle.textContent = '☰ 菜单';
+    }
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 筛选 + 搜索 */
+  var filterBtns = document.querySelectorAll('.filter-btn');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#cardList .card'));
+  var searchInput = document.getElementById('searchInput');
+  var searchEmpty = document.getElementById('searchEmpty');
+  var currentFilter = 'all';
+  var currentKeyword = '';
+
+  function applyFilter(){
+    var visible = 0;
+    cards.forEach(function(card){
+      var typeOk = currentFilter === 'all' || card.dataset.type === currentFilter;
+      var kw = currentKeyword.trim().toLowerCase();
+      var text = (card.dataset.title + ' ' + card.textContent).toLowerCase();
+      var kwOk = kw === '' || text.indexOf(kw) !== -1;
+      var show = typeOk && kwOk;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    searchEmpty.style.display = visible === 0 ? 'block' : 'none';
+  }
+
+  filterBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      filterBtns.forEach(function(b){ b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    currentKeyword = searchInput.value;
+    applyFilter();
+    if(currentKeyword.trim() !== ''){
+      toast('已按“' + currentKeyword.trim() + '”筛选活动档案');
+    }
+  });
+  searchInput.addEventListener('input', function(){
+    currentKeyword = searchInput.value;
+    applyFilter();
+  });
+
+  /* 点赞 / 收藏 / 复制链接 */
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var base = parseInt(btn.dataset.count, 10);
+      var liked = btn.classList.toggle('liked');
+      btn.textContent = (liked ? '♥ ' : '♡ ') + (liked ? base + 1 : base);
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var faved = btn.classList.toggle('faved');
+      btn.textContent = faved ? '★ 已收藏' : '☆ 收藏';
+      toast(faved ? '已加入你的收藏列表' : '已取消收藏');
+    });
+  });
+  document.querySelectorAll('.share-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var card = btn.closest('.card');
+      var title = card ? card.dataset.title : '班级的公共小0(肉)';
+      var link = location.href.split('#')[0] + '#works';
+      var done = function(){ toast('已复制链接：' + title); };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(done).catch(function(){ toast('复制失败，请手动复制地址栏链接'); });
+      }else{
+        try{
+          var ta = document.createElement('textarea');
+          ta.value = link; document.body.appendChild(ta); ta.select();
+          document.execCommand('copy'); document.body.removeChild(ta);
+          done();
+        }catch(err){ toast('复制失败，请手动复制地址栏链接'); }
+      }
+    });
+  });
+  document.getElementById('copySite').addEventListener('click', function(){
+    var link = location.href.split('#')[0];
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(link).then(function(){ toast('本页链接已复制，可分享给班级同学'); })
+        .catch(function(){ toast('复制失败，请手动复制地址栏链接'); });
+    }else{
+      toast('当前浏览器不支持自动复制，请手动复制地址栏链接');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('#faqList .faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.parentElement;
+      var isOpen = item.classList.toggle('open');
+      q.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+  });
+
+  /* 投稿弹窗 */
+  var modal = document.getElementById('submitModal');
+  function openModal(){
+    modal.classList.add('open');
+    var first = document.getElementById('fClass');
+    if(first) first.focus();
+  }
+  function closeModal(){ modal.classList.remove('open'); }
+  document.getElementById('openSubmit').addEventListener('click', openModal);
+  document.getElementById('openSubmitHero').addEventListener('click', openModal);
+  modal.addEventListener('click', function(e){
+    if(e.target === modal || e.target.hasAttribute('data-close')) closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+  document.getElementById('submitForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var cls = document.getElementById('fClass').value.trim();
+    var topic = document.getElementById('fTopic').value.trim();
+    if(!cls || !topic){
+      toast('请填写班级名称与投稿主题');
+      return;
+    }
+    closeModal();
+    toast('投稿已收到：' + cls + ' · ' + topic);
+    this.reset();
+    var s = document.getElementById('statWorks');
+    if(s) s.textContent = (parseInt(s.textContent, 10) + 1);
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420) toTop.classList.add('show');
+    else toTop.classList.remove('show');
+  });
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* 导航高亮 */
+  var sections = ['about','works','calendar','story','faq','join'].map(function(id){ return document.getElementById(id); });
+  var navLinks = Array.prototype.slice.call(siteNav.querySelectorAll('a'));
+  function highlight(){
+    var pos = window.scrollY + 120;
+    var current = null;
+    sections.forEach(function(sec){
+      if(sec && sec.offsetTop <= pos) current = sec.id;
+    });
+    navLinks.forEach(function(a){
+      var href = a.getAttribute('href').replace('#','');
+      a.classList.toggle('active', href === current);
+    });
+  }
+  window.addEventListener('scroll', highlight, { passive: true });
+  highlight();
+})();
+</script>
+</body>
+</html>
