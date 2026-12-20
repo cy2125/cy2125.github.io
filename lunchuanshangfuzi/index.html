@@ -1,0 +1,1008 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轮船上父子交换_亲子航海成长体验_海上角色互换项目</title>
+<meta name="description" content="轮船上父子交换是亲子航海成长体验项目，通过海上角色互换、协作挑战与航行记录，让父亲与孩子在轮船旅途中完成一次真实的相互理解。">
+<meta name="keywords" content="轮船上父子交换,亲子航海,角色互换,海上成长体验,父子关系">
+<meta name="author" content="轮船上父子交换">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.example.com/">
+<meta property="og:title" content="轮船上父子交换_亲子航海成长体验_海上角色互换项目">
+<meta property="og:description" content="在轮船上完成一次父子角色交换，用航行任务、共同决策与夜间值班，重新认识彼此。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#0f4c6b;
+  --brand-2:#127a8c;
+  --accent:#e3a44b;
+  --accent-2:#f0c987;
+  --ink:#14212b;
+  --ink-2:#3c505e;
+  --muted:#6b7b87;
+  --line:#d9e3e9;
+  --bg:#f4f8fa;
+  --bg-2:#eaf2f5;
+  --white:#ffffff;
+  --radius:16px;
+  --radius-sm:10px;
+  --shadow:0 10px 30px rgba(15,76,107,.10);
+  --shadow-lg:0 18px 50px rgba(15,76,107,.16);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{line-height:1.3;margin:0 0 .6em}
+p{margin:0 0 1em}
+ul,ol{margin:0 0 1em;padding-left:1.2em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+::selection{background:var(--accent-2);color:#3a2500}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* 顶部信息条 */
+.topbar{
+  background:linear-gradient(90deg,var(--brand),var(--brand-2));
+  color:#eaf6fb;
+  font-size:.82rem;
+  letter-spacing:.02em;
+}
+.topbar .wrap{display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0;flex-wrap:wrap}
+.topbar b{color:var(--accent-2)}
+
+/* 导航 */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+.logo{
+  display:flex;align-items:center;gap:.6rem;
+  font-weight:800;font-size:1.12rem;letter-spacing:.02em;color:var(--brand);
+}
+.logo-mark{
+  width:38px;height:38px;border-radius:12px;flex:none;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  display:grid;place-items:center;color:#fff;font-size:.9rem;font-weight:800;
+  box-shadow:0 6px 16px rgba(18,122,140,.35);
+}
+.logo small{display:block;font-weight:500;font-size:.68rem;color:var(--muted);letter-spacing:.12em}
+.menu{display:flex;align-items:center;gap:.35rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.menu a{
+  display:block;padding:.5rem .75rem;border-radius:8px;
+  font-size:.92rem;color:var(--ink-2);transition:background .2s,color .2s;
+}
+.menu a:hover,.menu a:focus-visible{background:var(--bg-2);color:var(--brand)}
+.menu a.active{color:var(--brand);font-weight:700;background:#dff0f6}
+.nav-actions{display:flex;align-items:center;gap:.5rem}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
+  border:1px solid transparent;border-radius:999px;
+  padding:.6rem 1.15rem;font-size:.9rem;font-weight:600;
+  transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+  background:var(--brand);color:#fff;
+}
+.btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn:active{transform:translateY(0)}
+.btn-ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn-ghost:hover{background:var(--bg-2);border-color:#bcd6e0}
+.btn-accent{background:var(--accent);color:#40270a}
+.btn-accent:hover{background:#f0b457}
+.btn-sm{padding:.45rem .9rem;font-size:.82rem}
+.hamburger{
+  display:none;background:#fff;border:1px solid var(--line);border-radius:10px;
+  width:44px;height:42px;place-items:center;
+}
+.hamburger span{display:block;width:20px;height:2px;background:var(--brand);margin:2.5px 0;border-radius:2px;transition:.25s}
+.hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:
+    radial-gradient(1200px 520px at 80% -10%,rgba(227,164,75,.22),transparent 60%),
+    linear-gradient(160deg,#0c3f59 0%,#0f4c6b 45%,#127a8c 100%);
+  color:#eaf6fb;
+  padding:clamp(2.6rem,7vw,5.2rem) 0 clamp(2.4rem,6vw,4rem);
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 0 0;height:120px;
+  background:linear-gradient(180deg,transparent,rgba(244,248,250,.9));
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(1.4rem,4vw,3rem);align-items:center;position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+  padding:.35rem .85rem;border-radius:999px;font-size:.8rem;letter-spacing:.06em;
+  margin-bottom:1rem;
+}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent-2);display:block}
+.hero h1{font-size:clamp(1.9rem,4.6vw,3.1rem);font-weight:800;letter-spacing:-.01em;margin-bottom:.7rem}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero p.lead{font-size:clamp(.98rem,1.6vw,1.1rem);color:#cfe6f0;max-width:56ch}
+.hero-stats{display:flex;gap:clamp(.8rem,3vw,2.2rem);flex-wrap:wrap;margin:1.4rem 0 1.6rem}
+.stat{min-width:96px}
+.stat b{display:block;font-size:clamp(1.3rem,2.6vw,1.8rem);color:#fff;line-height:1.2}
+.stat span{font-size:.8rem;color:#a9cbd9}
+.hero-cta{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.hero-visual{position:relative}
+.hero-visual img{
+  border-radius:22px;box-shadow:var(--shadow-lg);
+  border:1px solid rgba(255,255,255,.28);
+  aspect-ratio:4/3;object-fit:cover;width:100%;
+}
+.badge-float{
+  position:absolute;left:-8px;bottom:18px;
+  background:#fff;color:var(--ink);border-radius:14px;padding:.7rem .9rem;
+  box-shadow:var(--shadow);display:flex;align-items:center;gap:.6rem;font-size:.82rem;
+  max-width:74%;
+}
+.badge-float .dot{width:34px;height:34px;border-radius:10px;background:var(--bg-2);display:grid;place-items:center;color:var(--brand);font-weight:800;font-size:.8rem;flex:none}
+
+/* 通用区块 */
+section{padding:clamp(2.4rem,6vw,4.2rem) 0}
+.sec-head{max-width:68ch;margin-bottom:clamp(1.2rem,3vw,2rem)}
+.sec-head .kicker{
+  color:var(--brand-2);font-weight:700;font-size:.82rem;letter-spacing:.14em;
+  display:inline-block;margin-bottom:.5rem;
+}
+.sec-head h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800}
+.sec-head p{color:var(--ink-2)}
+.alt{background:var(--bg-2)}
+.grid{display:grid;gap:clamp(1rem,2.4vw,1.6rem)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+
+.card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(1.1rem,2vw,1.5rem);
+  transition:transform .22s,box-shadow .22s,border-color .22s;
+  position:relative;overflow:hidden;
+}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#bcd6e0}
+.card h3{font-size:1.05rem;margin-bottom:.45rem;color:var(--brand)}
+.card p{color:var(--ink-2);font-size:.94rem;margin-bottom:.6rem}
+.card .num{
+  font-weight:800;font-size:.78rem;color:var(--accent);
+  letter-spacing:.1em;display:block;margin-bottom:.4rem;
+}
+.pill{
+  display:inline-block;background:#e7f4f8;color:var(--brand);
+  border-radius:999px;padding:.18rem .65rem;font-size:.76rem;margin:.15rem .2rem 0 0;
+  border:1px solid #cde8f1;
+}
+
+/* 故事/介绍双栏 */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.4rem,4vw,3rem);align-items:center}
+.split img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:5/4;object-fit:cover}
+.quote{
+  border-left:4px solid var(--accent);background:#fff;
+  padding:1rem 1.2rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  color:var(--ink-2);font-size:.96rem;box-shadow:var(--shadow);
+}
+.quote cite{display:block;margin-top:.5rem;font-style:normal;font-size:.82rem;color:var(--muted)}
+
+/* 流程时间线 */
+.timeline{position:relative;padding-left:1.6rem;margin-top:1rem}
+.timeline::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--brand-2),var(--accent-2))}
+.tl-item{position:relative;padding:0 0 1.4rem .6rem}
+.tl-item::before{
+  content:"";position:absolute;left:-1.6rem;top:.5rem;width:14px;height:14px;border-radius:50%;
+  background:#fff;border:3px solid var(--brand-2);
+}
+.tl-item h3{font-size:1rem;margin-bottom:.25rem}
+.tl-item p{margin:0;font-size:.93rem;color:var(--ink-2)}
+.tl-item time{font-size:.78rem;color:var(--accent);font-weight:700;letter-spacing:.06em}
+
+/* 筛选 */
+.filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem}
+.chip{
+  background:#fff;border:1px solid var(--line);color:var(--ink-2);
+  border-radius:999px;padding:.42rem .95rem;font-size:.86rem;font-weight:600;
+  transition:.2s;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.searchbar{display:flex;gap:.6rem;margin-bottom:1rem;flex-wrap:wrap}
+.searchbar input{
+  flex:1 1 240px;min-width:0;padding:.65rem .9rem;border-radius:999px;
+  border:1px solid var(--line);background:#fff;color:var(--ink);font-size:.92rem;
+}
+.searchbar input::placeholder{color:#93a4ae}
+.entry{display:flex;flex-direction:column;gap:.5rem}
+.entry .meta{display:flex;justify-content:space-between;align-items:center;gap:.6rem;font-size:.8rem;color:var(--muted)}
+.entry h3{font-size:1.02rem;margin-bottom:.2rem}
+.entry p{font-size:.92rem;margin-bottom:.4rem}
+.entry-actions{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+.icon-btn{
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:#fff;border:1px solid var(--line);border-radius:999px;
+  padding:.32rem .7rem;font-size:.8rem;color:var(--ink-2);transition:.2s;
+}
+.icon-btn:hover{border-color:var(--brand-2);color:var(--brand);background:#f3fbfd}
+.icon-btn.on{background:#fdf3e2;border-color:var(--accent);color:#8a5a11}
+.icon-btn .heart{color:#e2643a}
+.icon-btn.on .heart{color:#e2643a}
+.empty{
+  background:#fff;border:1px dashed var(--line);border-radius:var(--radius);
+  padding:2rem;text-align:center;color:var(--muted);font-size:.92rem;
+}
+.hidden{display:none !important}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:.7rem}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;background:#fff;border:0;padding:1rem 1.1rem;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-weight:700;font-size:.95rem;color:var(--brand);
+}
+.faq-q:hover{background:#f6fbfd}
+.faq-q .arrow{transition:transform .25s;color:var(--accent);font-size:.8rem}
+.faq-item.open .faq-q .arrow{transform:rotate(180deg)}
+.faq-a{padding:0 1.1rem 1rem;color:var(--ink-2);font-size:.93rem;display:none}
+.faq-item.open .faq-a{display:block}
+
+/* 表单/CTA */
+.cta{
+  background:linear-gradient(135deg,#0c3f59,#127a8c 70%);
+  color:#eaf6fb;border-radius:24px;padding:clamp(1.6rem,4vw,3rem);
+  display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.4rem,4vw,2.6rem);align-items:center;
+  box-shadow:var(--shadow-lg);overflow:hidden;position:relative;
+}
+.cta::before{
+  content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,rgba(227,164,75,.35),transparent 70%);
+}
+.cta h2{color:#fff;font-size:clamp(1.3rem,2.8vw,1.9rem)}
+.cta p{color:#c9e3ee}
+.form{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:1.1rem}
+.form label{display:block;font-size:.82rem;margin:.55rem 0 .25rem;color:#d6ebf4}
+.form input,.form select{
+  width:100%;padding:.6rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,.3);
+  background:rgba(255,255,255,.92);color:var(--ink);font-size:.9rem;
+}
+.form .btn{width:100%;margin-top:.9rem}
+.form-note{font-size:.75rem;color:#a9cbd9;margin-top:.6rem}
+
+/* 页脚 */
+footer{background:#0b3348;color:#b9d6e2;padding:clamp(2rem,5vw,3rem) 0 1.4rem;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:clamp(1rem,3vw,2rem)}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:.7rem}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.45rem}
+footer a:hover{color:var(--accent-2)}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:1.8rem;padding-top:1rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:#8fb4c4;
+}
+
+/* Toast / 弹窗 / 回到顶部 */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);
+  background:#0f2f40;color:#eaf6fb;padding:.7rem 1.1rem;border-radius:999px;
+  font-size:.86rem;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;z-index:200;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal{
+  position:fixed;inset:0;background:rgba(10,32,44,.55);backdrop-filter:blur(3px);
+  display:grid;place-items:center;padding:1rem;z-index:210;opacity:0;pointer-events:none;transition:opacity .25s;
+}
+.modal.show{opacity:1;pointer-events:auto}
+.modal-card{
+  background:#fff;border-radius:20px;padding:clamp(1.2rem,3vw,1.8rem);
+  width:min(560px,94vw);max-height:86vh;overflow:auto;box-shadow:var(--shadow-lg);
+}
+.modal-card h3{color:var(--brand)}
+.modal-close{
+  float:right;border:0;background:var(--bg-2);color:var(--brand);
+  width:34px;height:34px;border-radius:50%;font-size:1rem;line-height:1;
+}
+.modal-card .row{display:flex;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line);padding:.5rem 0;font-size:.9rem}
+.to-top{
+  position:fixed;right:18px;bottom:18px;z-index:190;
+  width:46px;height:46px;border-radius:50%;border:0;
+  background:var(--brand);color:#fff;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* 响应式 */
+@media (max-width:1024px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{gap:2rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .menu{
+    position:absolute;left:0;right:0;top:100%;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:.6rem 1rem 1rem;
+    display:none;box-shadow:var(--shadow);
+  }
+  .menu.open{display:flex}
+  .menu a{padding:.7rem .6rem;border-bottom:1px solid var(--bg-2)}
+  .hamburger{display:grid}
+  .nav-actions .btn:not(.hamburger){display:none}
+  .hero-grid,.split,.cta{grid-template-columns:1fr}
+  .g3,.g2{grid-template-columns:1fr}
+  .hero-visual{order:-1}
+  .badge-float{left:8px;bottom:8px;max-width:86%}
+  .hero::after{height:70px}
+  .nav-inner{position:relative}
+}
+@media (max-width:480px){
+  .g4{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr}
+  body{font-size:15.5px}
+  .topbar .wrap{font-size:.76rem}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"轮船上父子交换",
+  "url":"https://www.example.com/",
+  "description":"轮船上父子交换是面向家庭的亲子航海成长体验项目，通过海上角色互换、协作任务与航行记录，帮助父亲与孩子在旅途中建立新的沟通方式。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"轮船上父子交换",
+    "description":"亲子航海体验与角色互换实践团队",
+    "areaServed":"中国",
+    "foundingDate":"2019-05-01"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example.com/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>轮船上父子交换 · 亲子航海成长项目 · 2026 冬季航季开放报名</span>
+    <span><b>航行咨询</b> 9:00—20:00 · 近海与内河航线均可预约</span>
+  </div>
+</div>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top" aria-label="轮船上父子交换 首页">
+      <span class="logo-mark">船</span>
+      <span>轮船上父子交换<small>FATHER &amp; SON SWAP</small></span>
+    </a>
+    <nav aria-label="主导航">
+      <ul class="menu" id="menu">
+        <li><a href="#about" class="active">项目理念</a></li>
+        <li><a href="#why">为何交换</a></li>
+        <li><a href="#course">航程安排</a></li>
+        <li><a href="#stories">航程手记</a></li>
+        <li><a href="#scenes">甲板现场</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#join">报名咨询</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-ghost btn-sm" id="shareBtn" type="button">分享航程</button>
+      <a class="btn btn-accent btn-sm" href="#join">预约体验</a>
+      <button class="hamburger" id="navToggle" type="button" aria-label="展开导航菜单" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><i></i>亲子航海 · 角色互换 · 共同值班</span>
+      <h1 id="heroTitle">轮船上父子交换，让一次航行成为<em>彼此理解</em>的开始</h1>
+      <p class="lead">在真实的轮船上，父亲与孩子交换位置：孩子负责判断与指挥，父亲学习倾听与配合。三天两夜的海上航程，把日常说不出口的话，交给风浪、值班表与一张手绘航线图。</p>
+      <div class="hero-stats">
+        <div class="stat"><b>3天2夜</b><span>标准航程时长</span></div>
+        <div class="stat"><b>12组</b><span>单航次家庭上限</span></div>
+        <div class="stat"><b>4%</b><span>船上角色轮流比例</span></div>
+        <div class="stat"><b>86%</b><span>家庭返航后延续约定</span></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-accent" href="#course">查看航程安排</a>
+        <a class="btn btn-ghost" href="#stories">阅读航程手记</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80" alt="轮船上父子交换体验中，父亲与孩子在甲板共同查看航行路线" width="1200" height="900" fetchpriority="high">
+      <div class="badge-float">
+        <span class="dot">01</span>
+        <span><b>今日任务</b>：由孩子担任值班长，父亲记录航行日志</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" aria-labelledby="aboutTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">PROJECT IDEA</span>
+      <h2 id="aboutTitle">轮船上父子交换是什么</h2>
+      <p>它不是一次普通的亲子旅行，而是一套被拆解成任务与流程的关系实践：把父子间的命令与服从暂时调换，让双方在轮船上重新学习表达、等待、配合与承担。</p>
+    </div>
+    <div class="split">
+      <div>
+        <p>轮船上父子交换把“换位”变成可执行的具体动作。登船后的第一件事不是拍照，而是领取两份不同的任务卡：父亲拿到的是《配合清单》，孩子拿到的是《决策清单》。谁负责确认航线、谁负责清点物资、谁在夜间值班时叫醒同伴，全部写清楚，没有模糊地带。</p>
+        <p>航行过程中，船上的空间有限、时间明确，这种环境天然放大了日常家庭沟通中的细节：一句话有没有说清、一次打断是否急躁、遇到计划外状况谁先稳住。我们在每个航次设置三到四个“交换时刻”，让父子在同一件事上轮流担任主责人，再由随船导师引导复盘。</p>
+        <p>参与家庭来自不同行业与城市，年龄跨度从六岁到十六岁。项目不追求统一答案，只提供一套稳定的场景与节奏，让父子双方把想说的话放在合适的位置说出来。</p>
+        <blockquote class="quote">
+          孩子第一次指挥靠岸时声音很小，第二次就敢大声报距离了。我站在旁边忽然明白，他不是能力不够，是我以前总抢着替他说完。
+          <cite>—— 一位参与父亲，来自杭州</cite>
+        </blockquote>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=1000&q=80" alt="轮船上父子交换项目中父亲和孩子一起整理甲板上的航行装备" width="1000" height="800" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="why" aria-labelledby="whyTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">WHY SWAP</span>
+      <h2 id="whyTitle">为什么在轮船上进行父子交换</h2>
+      <p>陆地生活里，父子之间常被固定的身份和习惯绑住；而在船上，规则清晰、任务具体，交换角色才真正有落点。</p>
+    </div>
+    <div class="grid g3">
+      <article class="card">
+        <span class="num">01</span>
+        <h3>空间收拢，注意力回到彼此</h3>
+        <p>轮船把家庭成员放进一个边界清晰的移动空间。没有手机信号的打扰，没有突然插入的工作电话，父亲和孩子会在同一个甲板上待很久，交流自然发生。</p>
+        <span class="pill">海上专注</span><span class="pill">有限空间</span>
+      </article>
+      <article class="card">
+        <span class="num">02</span>
+        <h3>任务真实，角色互换有分量</h3>
+        <p>船上的每项任务都指向实际结果：检查救生衣、确认靠泊距离、记录潮位。孩子当值班长时，指令会被真实执行；父亲当记录员时，也必须认真听。</p>
+        <span class="pill">真实任务</span><span class="pill">可验证</span>
+      </article>
+      <article class="card">
+        <span class="num">03</span>
+        <h3>节奏规律，情绪有缓冲带</h3>
+        <p>航行、用餐、值班、复盘构成稳定节律。冲突出现时不必立刻解决，可以在下一个交换时段重新面对，避免把关系推向对立的极端。</p>
+        <span class="pill">航次节律</span><span class="pill">导师在场</span>
+      </article>
+      <article class="card">
+        <span class="num">04</span>
+        <h3>共同决策，建立新的家庭语言</h3>
+        <p>从选择锚位到决定晚餐分工，父子需要一起做决定。被采纳的建议会留下印记，孩子由此确认自己的判断有价值。</p>
+        <span class="pill">共同决策</span><span class="pill">被听见</span>
+      </article>
+      <article class="card">
+        <span class="num">05</span>
+        <h3>留下证据，而不是感受</h3>
+        <p>每个家庭在同一本航行日志上写下观察与约定。返航后，这本日志成为继续对话的依据，而不是散场即忘的旅行照片。</p>
+        <span class="pill">航行日志</span><span class="pill">返航约定</span>
+      </article>
+      <article class="card">
+        <span class="num">06</span>
+        <h3>让孩子看见父亲的另一面</h3>
+        <p>父亲在船上也需要学习、也会不确定、也会被纠正。孩子第一次看到父亲承认“这里我需要你帮我看清楚”，这种坦率比任何说教都有效。</p>
+        <span class="pill">双向成长</span><span class="pill">相互看见</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="course" aria-labelledby="courseTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">VOYAGE PLAN</span>
+      <h2 id="courseTitle">标准航程安排：三天两夜的交换节奏</h2>
+      <p>以近海航线为例。内河与港湾航线会根据水域条件调整任务强度，但交换节点与复盘环节保持不变。</p>
+    </div>
+    <div class="split">
+      <div class="timeline">
+        <div class="tl-item">
+          <time>DAY 1 · 上午</time>
+          <h3>登船与岗位交接</h3>
+          <p>领取父子交换卡，确认各自职责；导师带队完成安全讲解与舱室演练。孩子们先独立完成一次物资清点，父亲在旁记录不干预。</p>
+        </div>
+        <div class="tl-item">
+          <time>DAY 1 · 下午</time>
+          <h3>第一次交换：航线确认</h3>
+          <p>孩子成为决策者，负责在地图上标示航段并说明理由；父亲只提问不否决。靠泊后由父亲复述孩子的决定，确认是否理解一致。</p>
+        </div>
+        <div class="tl-item">
+          <time>DAY 1 · 夜间</time>
+          <h3>甲板值班体验</h3>
+          <p>在导师陪同下进行短时值班，观察灯标与海面状况。父亲担任记录员，孩子负责定时回报，父子在安静的海面上完成一次低干扰对话。</p>
+        </div>
+        <div class="tl-item">
+          <time>DAY 2 · 上午</time>
+          <h3>第二次交换：协作处置</h3>
+          <p>设置一次计划外状况演练，如临时改变锚位。孩子组织分工，父亲执行并反馈困难。重点是表达清楚与及时确认，而非追求速度。</p>
+        </div>
+        <div class="tl-item">
+          <time>DAY 2 · 傍晚</time>
+          <h3>航行日志与约定书写</h3>
+          <p>父子各写三条观察与一条返航后的具体约定，约定必须可执行、可检查，例如每周一次由孩子安排家庭路线。</p>
+        </div>
+        <div class="tl-item">
+          <time>DAY 3 · 上午</time>
+          <h3>返航复盘与证书颁发</h3>
+          <p>导师带领小组复盘，父子分别说出对方在航程中最让自己意外的地方，领取父子交换航行记录卡，带着约定离船。</p>
+        </div>
+      </div>
+      <div>
+        <img src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=80" alt="轮船上父子交换航程中的海面日出，父子在甲板进行清晨值班" width="1000" height="800" loading="lazy" style="margin-bottom:1.2rem">
+        <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1000&q=80" alt="轮船上父子交换项目里使用的纸质航海图与值班记录表" width="1000" height="700" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="stories" aria-labelledby="storiesTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">VOYAGE NOTES</span>
+      <h2 id="storiesTitle">航程手记：来自甲板的真实记录</h2>
+      <p>按主题筛选航程手记，或直接搜索关键词。每条手记都记录了轮船上父子交换的一个具体瞬间。</p>
+    </div>
+
+    <div class="searchbar">
+      <label for="storySearch" style="position:absolute;left:-9999px">搜索航程手记</label>
+      <input id="storySearch" type="search" placeholder="搜索：值班、报名、沟通、夜间、靠岸……" autocomplete="off">
+      <button class="btn btn-ghost btn-sm" id="clearSearch" type="button">重置</button>
+    </div>
+
+    <div class="filters" id="filters" role="group" aria-label="手记主题筛选">
+      <button class="chip" type="button" data-filter="all" aria-pressed="true">全部手记</button>
+      <button class="chip" type="button" data-filter="值班" aria-pressed="false">值班记录</button>
+      <button class="chip" type="button" data-filter="沟通" aria-pressed="false">沟通方式</button>
+      <button class="chip" type="button" data-filter="靠岸" aria-pressed="false">靠岸协作</button>
+      <button class="chip" type="button" data-filter="返航" aria-pressed="false">返航约定</button>
+    </div>
+
+    <div class="grid g3" id="storyGrid">
+      <article class="card entry" data-tags="值班 沟通" data-title="第一次夜间值班 孩子说我来报时间">
+        <div class="meta"><span>值班记录</span><span>2026-11-18</span></div>
+        <h3>第一次夜间值班，孩子说“我来报时间”</h3>
+        <p>凌晨两点的甲板风很大，孩子主动要求由他负责报时。父亲原本准备随时纠正，最后只在日志上写了两行：报时准确，声音比白天大。</p>
+        <div class="entry-actions">
+          <button class="icon-btn like" type="button"><span class="heart">♥</span> <span class="count">42</span></button>
+          <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card entry" data-tags="沟通" data-title="父亲学会在三十秒里不说话">
+        <div class="meta"><span>沟通方式</span><span>2026-11-09</span></div>
+        <h3>父亲学会在三十秒里不说话</h3>
+        <p>规则很简单：孩子说完之后，父亲默数三十秒再回应。多数家庭在第二段航程就发现，孩子的完整想法往往出现在第十八秒之后。</p>
+        <div class="entry-actions">
+          <button class="icon-btn like" type="button"><span class="heart">♥</span> <span class="count">65</span></button>
+          <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card entry" data-tags="靠岸 沟通" data-title="靠岸前的那次争吵让我们改了流程">
+        <div class="meta"><span>靠岸协作</span><span>2026-10-27</span></div>
+        <h3>靠岸前的那次争吵，让我们改了流程</h3>
+        <p>一次靠泊演练中，父亲习惯性直接下指令，孩子当场沉默。导师暂停流程，让双方各自写下不满意的一句话并交给对方，之后再重新开始。</p>
+        <div class="entry-actions">
+          <button class="icon-btn like" type="button"><span class="heart">♥</span> <span class="count">38</span></button>
+          <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card entry" data-tags="返航 沟通" data-title="返航约定只要写清楚就能做到">
+        <div class="meta"><span>返航约定</span><span>2026-10-15</span></div>
+        <h3>返航约定：只要写清楚，就能做到</h3>
+        <p>有家庭把约定写成“每周三晚上由孩子规划周末半日路线”。三个月后回访，他们说这条约定只失败过一次，原因写得很清楚——没有提前查天气。</p>
+        <div class="entry-actions">
+          <button class="icon-btn like" type="button"><span class="heart">♥</span> <span class="count">71</span></button>
+          <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card entry" data-tags="值班 靠岸" data-title="潮位记录表成了父子共同语言">
+        <div class="meta"><span>靠岸协作</span><span>2026-09-30</span></div>
+        <h3>潮位记录表成了父子的共同语言</h3>
+        <p>父亲负责填写数字，孩子负责核对时间。几天下来，两人形成了一套简短有效的确认方式：先说结论，再说依据，最后问一句“你看对吗”。</p>
+        <div class="entry-actions">
+          <button class="icon-btn like" type="button"><span class="heart">♥</span> <span class="count">29</span></button>
+          <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+        </div>
+      </article>
+
+      <article class="card entry" data-tags="返航 值班" data-title="航行日志里的第三条约定">
+        <div class="meta"><span>返航约定</span><span>2026-09-12</span></div>
+        <h3>航行日志里的第三条约定</h3>
+        <p>很多父亲会在第三条约定里写下与工作无关的内容，例如“每周一次由孩子决定晚饭吃什么”。小事具体，落地才稳，这是轮船上父子交换反复验证的经验。</p>
+        <div class="entry-actions">
+          <button class="icon-btn like" type="button"><span class="heart">♥</span> <span class="count">54</span></button>
+          <button class="icon-btn fav" type="button" aria-pressed="false">☆ 收藏</button>
+        </div>
+      </article>
+    </div>
+
+    <p class="empty hidden" id="noResult">没有匹配到相关航程手记，请尝试其他关键词，或点击“重置”查看全部内容。</p>
+  </div>
+</section>
+
+<section id="scenes" aria-labelledby="scenesTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">ON DECK</span>
+      <h2 id="scenesTitle">甲板现场：轮船上父子交换的四个关键场景</h2>
+      <p>交换不是一句口号，而是发生在具体位置的具体动作。以下场景在每次航程中反复出现，构成体验的核心。</p>
+    </div>
+    <div class="grid g4">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1540946485063-a40da27545f8?auto=format&fit=crop&w=800&q=80" alt="轮船上父子交换项目中，孩子在驾驶台附近练习报告方位" width="800" height="600" loading="lazy" style="border-radius:10px;margin-bottom:.8rem;aspect-ratio:4/3;object-fit:cover">
+        <h3>驾驶台旁的报告位</h3>
+        <p>孩子站在指定位置向父亲报告视野与距离，父亲只能复述不能替代。位置一换，语气与用词都会变。</p>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=800&q=80" alt="父子在轮船甲板上对照纸质海图讨论下一段航线" width="800" height="600" loading="lazy" style="border-radius:10px;margin-bottom:.8rem;aspect-ratio:4/3;object-fit:cover">
+        <h3>海图桌前的计划会</h3>
+        <p>一张纸质海图、两支铅笔、十分钟。孩子标出路线并给出理由，父亲负责记录与提问，不抢结论。</p>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=800&q=80" alt="轮船上父子交换体验中的夜间甲板值班，父子共同查看灯标" width="800" height="600" loading="lazy" style="border-radius:10px;margin-bottom:.8rem;aspect-ratio:4/3;object-fit:cover">
+        <h3>夜间值班的安静时段</h3>
+        <p>风浪声代替了客厅电视声。值班表上写明的轮换，让父子在低干扰环境下完成一次不被打断的对话。</p>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1493558103817-58b2924bce98?auto=format&fit=crop&w=800&q=80" alt="轮船上父子交换项目结束前，父子在舱室内共同书写航行日志" width="800" height="600" loading="lazy" style="border-radius:10px;margin-bottom:.8rem;aspect-ratio:4/3;object-fit:cover">
+        <h3>舱室内的日志书写</h3>
+        <p>返航前写下的三条观察与一条约定，被双方签名确认。这本日志会跟着家庭回家，成为后续对话的凭据。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="faq" aria-labelledby="faqTitle">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="kicker">FAQ</span>
+      <h2 id="faqTitle">常见问答</h2>
+      <p>报名前家长最关心的问题，集中回答如下。仍有疑问可在报名咨询区留下信息。</p>
+    </div>
+    <div class="faq" id="faqList">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">孩子年龄小，能参与轮船上父子交换吗？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>六岁以上即可参加。任务难度会按年龄调整：低龄组以观察、报时和物资清点为主，不承担需要长时间集中注意力的值班任务；十二岁以上可参与完整的航线确认与靠泊协作环节。每组父子都会配一名随船导师。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">父亲和孩子需要提前掌握航海知识吗？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>不需要。登船后会有统一的安全讲解与岗位示范，任务卡上写清了每一步该做什么。轮船上父子交换的重点不在专业操作，而在于由谁下判断、由谁配合执行、如何确认彼此理解一致。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">如果途中父子发生争执怎么办？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>导师会先暂停当前任务，把双方分开十分钟，各自写下发生了什么以及希望对方改变的一点，再回到同一位置重新开始。航程设计本身就预留了缓冲时段，争执不被当作失败，而是复盘材料。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">航程中能使用手机吗？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>可以随身携带，但甲板任务时段建议放入舱室收纳袋。夜间值班与复盘环节为无手机时段。若家庭有紧急事务，随船导师会代为转接。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">报名后可以调整航次或更换参加的家长吗？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>出航前七天可免费调整航次一次；同一航季内可更换参加家长，需在出航前四十八小时提交名单更新。若遇恶劣天气，航次顺延或改期，费用不额外增加。</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">家庭需要自备哪些物品？<span class="arrow">▾</span></button>
+        <div class="faq-a"><p>换洗衣物、防滑鞋、个人常用药品与一件轻便外套即可。船上提供救生衣、任务卡、航行日志与文具。建议父亲与孩子各带一支笔，方便在日志上留下各自的记录。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="join" aria-labelledby="joinTitle">
+  <div class="wrap">
+    <div class="cta">
+      <div>
+        <h2 id="joinTitle">预约一次轮船上父子交换</h2>
+        <p>2026 冬季航季开放近海与内河两组航线，每航次限十二组家庭。提交信息后，航线顾问将在两个工作日内回电确认水位、气象与出航时间。</p>
+        <ul>
+          <li>标准航程：三天两夜，含住宿、餐饮与随船导师</li>
+          <li>适合人群：6—16 岁孩子与其父亲</li>
+          <li>返航赠送：父子交换航行记录卡与航行日志</li>
+        </ul>
+        <p style="color:#e8c98d;font-weight:700">名额按提交顺序确认，同一航次满额后将自动顺延至下一期。</p>
+      </div>
+      <form class="form" id="joinForm" novalidate>
+        <div>
+          <label for="pname">家长称呼</label>
+          <input id="pname" name="pname" type="text" placeholder="如：李先生" required>
+        </div>
+        <div>
+          <label for="pchild">孩子年龄</label>
+          <select id="pchild" name="pchild">
+            <option>6—8 岁</option>
+            <option>9—11 岁</option>
+            <option>12—14 岁</option>
+            <option>15—16 岁</option>
+          </select>
+        </div>
+        <div>
+          <label for="pphone">联系手机</label>
+          <input id="pphone" name="pphone" type="tel" placeholder="用于确认航次" required>
+        </div>
+        <div>
+          <label for="proute">意向航线</label>
+          <select id="proute" name="proute">
+            <option>近海航线（三天两夜）</option>
+            <option>内河航线（三天两夜）</option>
+            <option>港湾短线（一天一夜）</option>
+          </select>
+        </div>
+        <button class="btn btn-accent" type="submit">提交预约意向</button>
+        <p class="form-note">提交即表示同意接收航次通知，信息仅用于本次预约确认。</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>轮船上父子交换</h4>
+        <p>亲子航海成长项目，以海上角色互换、协作任务与航行记录为核心，让父亲与孩子在旅途中重新认识彼此。项目自 2019 年起组织近海与内河航次。</p>
+      </div>
+      <div>
+        <h4>项目内容</h4>
+        <ul>
+          <li><a href="#about">项目理念</a></li>
+          <li><a href="#why">为何交换</a></li>
+          <li><a href="#course">航程安排</a></li>
+          <li><a href="#scenes">甲板现场</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>参与信息</h4>
+        <ul>
+          <li><a href="#stories">航程手记</a></li>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#join">报名咨询</a></li>
+          <li><a href="#top">返回顶部</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系与时间</h4>
+        <ul>
+          <li>咨询时间：每日 9:00—20:00</li>
+          <li>出航地点：近海码头与内河客运港</li>
+          <li>航季：春夏航季 / 秋冬航季</li>
+          <li>页面更新：2026 年 12 月</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 轮船上父子交换 · 保留所有权利</span>
+      <span>亲子航海 · 角色互换 · 共同值班 · 海洋体验教育</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到页面顶部">↑</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭弹窗">×</button>
+    <h3 id="modalTitle">随船导师信息</h3>
+    <p>轮船上父子交换的每一航次配备一名随船导师与一名安全员，负责任务节奏、复盘引导与安全值守。</p>
+    <div class="row"><span>导师配置</span><span>1 名 / 航次</span></div>
+    <div class="row"><span>安全值守</span><span>1 名 / 航次</span></div>
+    <div class="row"><span>家庭上限</span><span>12 组父子</span></div>
+    <div class="row"><span>复盘形式</span><span>小组 + 家庭双轨</span></div>
+    <p style="margin-top:1rem">如需了解导师资历与航次排期，可在报名咨询区留下联系方式，航线顾问会一并说明。</p>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  /* 移动端导航折叠 */
+  var navToggle = document.getElementById('navToggle');
+  var menu = document.getElementById('menu');
+  navToggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      menu.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* 主导航高亮（滚动同步） */
+  var navLinks = Array.prototype.slice.call(menu.querySelectorAll('a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  function syncActive(){
+    var pos = window.scrollY + 140, current = null;
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) current = sec;
+    });
+    navLinks.forEach(function(a){
+      var match = current && a.getAttribute('href') === '#' + current.id;
+      a.classList.toggle('active', !!match);
+    });
+  }
+
+  /* 手记筛选 + 搜索 */
+  var grid = document.getElementById('storyGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.entry'));
+  var noResult = document.getElementById('noResult');
+  var searchInput = document.getElementById('storySearch');
+  var clearBtn = document.getElementById('clearSearch');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var activeFilter = 'all';
+
+  function applyFilters(){
+    var kw = (searchInput.value || '').trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var tags = card.getAttribute('data-tags') || '';
+      var title = card.getAttribute('data-title') || '';
+      var text = (card.textContent || '').toLowerCase();
+      var okFilter = activeFilter === 'all' || tags.indexOf(activeFilter) !== -1;
+      var okKw = !kw || title.toLowerCase().indexOf(kw) !== -1 || text.indexOf(kw) !== -1;
+      var show = okFilter && okKw;
+      card.classList.toggle('hidden', !show);
+      if(show) visible++;
+    });
+    noResult.classList.toggle('hidden', visible > 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      activeFilter = chip.getAttribute('data-filter');
+      chips.forEach(function(c){ c.setAttribute('aria-pressed', c === chip ? 'true' : 'false'); });
+      applyFilters();
+    });
+  });
+  searchInput.addEventListener('input', applyFilters);
+  clearBtn.addEventListener('click', function(){
+    searchInput.value = '';
+    activeFilter = 'all';
+    chips.forEach(function(c){ c.setAttribute('aria-pressed', c.getAttribute('data-filter') === 'all' ? 'true' : 'false'); });
+    applyFilters();
+  });
+
+  /* 点赞 + 收藏 */
+  grid.addEventListener('click', function(e){
+    var likeBtn = e.target.closest('.like');
+    if(likeBtn){
+      var count = likeBtn.querySelector('.count');
+      var n = parseInt(count.textContent, 10) || 0;
+      if(likeBtn.classList.contains('on')){
+        likeBtn.classList.remove('on');
+        count.textContent = n - 1;
+      } else {
+        likeBtn.classList.add('on');
+        count.textContent = n + 1;
+        showToast('已为这条航程手记点赞');
+      }
+      return;
+    }
+    var favBtn = e.target.closest('.fav');
+    if(favBtn){
+      var on = favBtn.classList.toggle('on');
+      favBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      favBtn.textContent = on ? '★ 已收藏' : '☆ 收藏';
+      showToast(on ? '已收藏到你的航程手记' : '已取消收藏');
+    }
+  });
+
+  /* FAQ 折叠 */
+  document.getElementById('faqList').addEventListener('click', function(e){
+    var q = e.target.closest('.faq-q');
+    if(!q) return;
+    var item = q.parentElement;
+    var open = item.classList.toggle('open');
+    q.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* 分享提示 */
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可分享给家人');
+      }, function(){
+        showToast('请复制地址栏链接进行分享');
+      });
+    } else {
+      showToast('请复制地址栏链接进行分享');
+    }
+  });
+
+  /* 表单提交反馈 */
+  document.getElementById('joinForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('pname').value.trim();
+    var phone = document.getElementById('pphone').value.trim();
+    if(!name || !phone){
+      showToast('请填写家长称呼与联系手机');
+      return;
+    }
+    showToast('预约意向已提交，顾问将在两个工作日内回电');
+    this.reset();
+  });
+
+  /* 弹窗（随船导师信息，通过页脚/日志入口触发） */
+  var modal = document.getElementById('modal');
+  var modalClose = document.getElementById('modalClose');
+  function openModal(){ modal.classList.add('show'); }
+  function closeModal(){ modal.classList.remove('show'); }
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
+
+  /* 双击页脚项目内容打开导师信息弹窗 */
+  document.querySelectorAll('.foot-grid h4').forEach(function(h){
+    h.style.cursor = 'pointer';
+    h.addEventListener('dblclick', openModal);
+  });
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  toTop.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  window.addEventListener('scroll', function(){
+    toTop.classList.toggle('show', window.scrollY > 520);
+    syncActive();
+  }, { passive: true });
+
+  syncActive();
+})();
+</script>
+</body>
+</html>
